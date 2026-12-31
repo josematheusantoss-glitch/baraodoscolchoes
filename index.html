@@ -3,550 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Barão dos Colchões • TPT Magnéticos em Maceió</title>
-<style>
-*{box-sizing:border-box}
-:root{--gold:#f4c778;--bone:#faf6ef;--pad:6vw;scroll-behavior:smooth}
-body{margin:0;background:#030303;color:var(--bone);font:16px/1.55 Arial,Helvetica,sans-serif}
-a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
-button{border:0;background:none;padding:0}
-:focus-visible{outline:3px solid #d68f2d;outline-offset:4px}
-img{display:block;width:100%}
-h1,h2,p,figure{margin:0}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1;letter-spacing:-.05em;text-wrap:balance}
-h1{font-size:clamp(68px,7vw,138px);line-height:.96}
-h2{font-size:clamp(44px,4.85vw,104px)}
-em{color:var(--gold);font-weight:400}
-.row,nav,header,.btn,.round,footer,.scene{display:flex;align-items:center}
-.row,header,footer{justify-content:space-between}
-.btn,.round{justify-content:center;border-radius:50px;border:1px solid #ecddbe66;transition:.3s}
-.btn{gap:22px;font-size:14px;padding:15px 26px;font-weight:600;width:max-content}
-.btn:hover,.round:hover{border-color:var(--gold);color:var(--gold)}
-.gold{background:linear-gradient(110deg,#f9dda0,#eabb68);color:#201504;border:0}
-.gold:hover{color:black;background:#ffe0a0;transform:translateY(-2px)}
-.round{width:46px;height:46px}
-svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.45;fill:none;flex-shrink:0}
-.hero{position:relative;isolation:isolate;background:black;min-height:max(680px,100svh);display:flex;flex-direction:column;padding:0 var(--pad);overflow:hidden}
-header{padding:24px 0;z-index:2}
-.logo{width:clamp(124px,10.8vw,185px)}
-nav{gap:3.2vw;font-size:14px}
-nav a:hover,footer a:hover{color:var(--gold)}
-header .btn{padding:11px 21px;border-color:#edcc8d99;font-size:13px}
-.visual{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.scene{position:absolute;inset:0;opacity:0;transition:opacity .9s;justify-content:flex-end;background:black}
-.scene.active{opacity:1}
-.scene img{width:97%;height:auto;max-height:100%;object-fit:contain;mask-image:linear-gradient(transparent,#000 13% 84%,transparent)}
-.scene:nth-child(2) img,.scene:nth-child(3) img{width:59%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 24%);opacity:.88}
-.scene:nth-child(3) img{object-fit:contain}
-.visual:after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#000c,transparent 22% 80%,#0009)}
-.copy{margin:auto 0;padding:48px 0;position:relative}
-.label{font:600 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.21em;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.label:before{content:"";width:34px;height:1px;background:currentColor}
-.copy p{max-width:min(32vw,380px);font-size:clamp(17px,1.4vw,24px);color:#d4cfc7;margin:26px 0 34px;text-wrap:balance}
-.controls{padding:0 0 5vh;gap:14px;display:flex;align-items:center}
-.controls .counter{margin-right:auto;font-size:13px;gap:16px;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#ddd}
-.track{width:clamp(80px,10vw,160px);height:1px;background:#ffffff47}
-.track b{display:block;background:var(--gold);width:33.333%;height:2px;transform:translateY(-1px);transition:width .4s}
-#caption{font-size:13px;color:#ece5d9;margin-right:10px}
-small{display:block;color:#ada69a;line-height:1.55;font-size:12px;margin-top:24px}
-#escolha{display:grid;grid-template-columns:48% 52%;background:#f7f1e7;color:#21190f}
-#escolha>img{height:100%;object-fit:cover;min-height:480px}
-.prefs{padding:6vw var(--pad)}
-.prefs .label,.prefs em{color:#94611c}
-.prefs p{margin:22px 0 25px;max-width:450px;color:#574a3d}
-fieldset{border:0;margin:22px 0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
-legend{font-weight:bold;margin-bottom:12px;font-size:14px}
-label{position:relative;flex:auto;text-align:center;cursor:pointer}
-input{position:absolute;opacity:0;left:0;top:0}
-label span{display:block;border:1px solid #28190e45;border-radius:10px;padding:13px;font-size:14px}
-input:checked+span{background:#fffaf1;border-color:#8e621e;box-shadow:inset 0 0 0 1px #8e621e;color:#744900}
-input:focus-visible+span{outline:2px solid black}
-label b{display:block;font-size:17px;margin-bottom:3px}
-.black{background:#19150f;color:white;border:none}
-.prefs .btn{margin-top:30px}
-.prefs small{color:#665844;margin-top:14px}
-#barao{display:grid;grid-template-columns:46% 1fr;grid-template-rows:auto 1fr;column-gap:6vw;row-gap:clamp(30px,3.4vw,60px);padding:clamp(56px,7vw,130px) var(--pad);background:#0b0a08}
-#barao img{border-radius:14px;object-fit:cover}
-.fachada{grid-row:1/3}
-.fachada img{height:100%;object-position:50% 0}
-.recebe p{color:#d2ccc1;margin:24px 0 30px;max-width:46ch;font-size:clamp(16px,1.2vw,21px)}
-.fotos{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-self:end}
-.fotos img{aspect-ratio:1;height:auto}
-figcaption{font-size:13px;color:#c9c0b1;margin-top:10px}
-#loja{text-align:center;padding:8vw var(--pad);background:radial-gradient(ellipse at 50% 120%,#422c17,transparent 70%)}
-#loja .label,#loja .row{justify-content:center}
-#loja .label:before{display:none}
-#loja p{color:#d4cfc7;max-width:540px;margin:24px auto 34px}
-#loja .row{gap:16px;flex-wrap:wrap}
-footer{padding:30px var(--pad);gap:20px;flex-wrap:wrap;font-size:13px;color:#d6c8b8;border-top:1px solid #fff2}
-footer a{display:flex;gap:8px;align-items:center}
-dialog{padding:36px;border:1px solid #dbb56d66;border-radius:20px;max-width:min(92vw,490px);color:var(--bone);background:#171410}
-dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
-dialog .btn{width:100%;margin:10px 0}
-@media(max-width:1000px){:root{--pad:5vw}nav{gap:2vw;font-size:13px}.copy p{max-width:33vw}#camadas{grid-template-columns:49% 49%}.prefs{padding:55px 4vw}}
-@media(max-width:760px){
-:root{--pad:6vw}
-.hero{min-height:100svh}
-nav{display:none}
-header{padding:20px 0}
-.logo{width:110px}
-header .btn{padding:9px 14px;gap:10px;font-size:12px}
-.copy{padding:28px 0 0;text-align:center;order:1}
-.label{font-size:10px;letter-spacing:.16em;margin-bottom:18px}
-.copy .label{justify-content:center}
-.copy .label:before{display:none}
-.copy p{max-width:325px;font-size:16px;margin:18px auto 20px}
-.copy .btn{margin:auto;padding:13px 22px}
-h1{font-size:clamp(56px,15.5vw,84px)}
-.visual{position:relative;order:2;width:100vw;margin:0 calc(-1 * var(--pad));height:clamp(244px,69vw,430px);flex-grow:1}
-.scene img{width:150%;max-width:none;flex-shrink:0;margin-right:1%;mask-image:linear-gradient(transparent,#000 17% 80%,transparent)}
-.scene:nth-child(2) img,.scene:nth-child(3) img{width:100%;margin:0;mask-image:linear-gradient(transparent,#000 18% 80%,transparent)}
-.controls{order:3;padding:8px 0 24px;gap:9px}
-.controls .counter{gap:8px}.track{width:54px}
-#caption{margin-right:0;font-size:12px}
-.round{height:41px;width:41px}
-#camadas,#escolha{display:flex;flex-direction:column;align-items:stretch}
-#camadas{padding:64px var(--pad);position:relative}
-#escolha>img{min-height:0;height:68vw}
-.prefs,#loja{padding:56px var(--pad)}
-#barao{display:flex;flex-direction:column;align-items:stretch;gap:32px;padding:56px var(--pad)}
-.recebe .btn{width:100%}
-.fotos{gap:12px;align-self:auto}
-.prefs .btn{width:100%}
-#loja .row{flex-direction:column}
-footer{justify-content:center;flex-direction:column}
-dialog{padding:28px 20px}
-}
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
-
-.pin{z-index:2}
-.pin[aria-pressed=true]::before{content:"";position:absolute;inset:-2px;border-radius:100%;border:1px solid var(--gold);animation:halo 2.5s infinite ease-out}
-@keyframes halo{0%{transform:scale(1);opacity:1}100%{transform:scale(1.8);opacity:0}}
-@media(prefers-reduced-motion:reduce){*::before{animation:none!important;transition:none!important}}
-@media(min-width:761px) and (max-width:1000px){.copy h1{font-size:7.4vw}}
-#camadas,#campo{padding:clamp(50px,5vw,105px) var(--pad);display:grid;grid-template-columns:52% 42%;align-content:center;justify-content:space-between;border-top:1px solid #e2ba762e;min-height:95svh}
-#camadas{background:radial-gradient(ellipse at 28% 50%,#322114 0%,#130e0a 28%,#090807 57%,#060605);grid-template-rows:auto 1fr}
-.intro,.parts{grid-column:2}
-.intro .label{margin-bottom:15px}
-.intro h2{font-size:clamp(42px,4.5vw,88px)}
-.intro p,.science p,.description p,.notes p,#captionDetail{color:#d2ccc1;margin-top:16px;line-height:1.55;font-size:clamp(15px,1.12vw,20px)}
-.construction{grid-row:1/3;grid-column:1;align-self:center;width:100%;max-width:820px;margin:auto}
-.assembly{position:relative}
-#stack,#field{display:block;width:100%;height:auto;stroke:none}
-.piece{cursor:pointer;transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .4s;filter:brightness(.77)}
-.piece.active,.piece:hover{filter:brightness(1.09) drop-shadow(0 0 17px #f6ba5959)}
-.pin{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);border:1px solid #fff9;background:#100f0ded;box-shadow:0 0 0 6px #fff2;width:42px;height:42px;border-radius:50%;font-size:14px;transition:top .7s cubic-bezier(.2,.75,.25,1),opacity .25s,background .3s}
-.pin[aria-pressed=true]{background:var(--gold);color:black;box-shadow:0 0 0 8px #fcc46c45}
-.assembly.sliding *{transition:none}
-#shadow{transition:transform .7s}
-.sliderline{display:flex;align-items:center;gap:18px;width:91%;margin:auto}
-.sliderline button{font-size:14px;padding:12px 0;color:#ebd6af;white-space:nowrap}
-.sliderline input{position:static;opacity:1;appearance:none;flex:1;min-width:40px;cursor:ew-resize;height:36px;margin:0;background:linear-gradient(90deg,#e9bc6c var(--progress,100%),#fff3 0) center/100% 3px no-repeat;accent-color:#ffd27d}
-.sliderline input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:#f9d48d;border-radius:50%;box-shadow:0 0 0 6px #f9d48d1c}
-.sliderline input::-moz-range-thumb{width:18px;height:18px;background:#f9d48d;border:none;border-radius:50%}
-.detail{border-bottom:1px solid #eee3}
-.parts{margin-top:12px}
-.detail>button{display:flex;align-items:center;text-align:left;width:100%;gap:15px;padding:15px 0;font-size:clamp(17px,1.4vw,26px)}
-.detail>button span{color:var(--gold);font-size:13px;letter-spacing:.1em}
-.detail>button:after{content:"+";margin-left:auto;font-size:23px}
-.detail>button[aria-expanded=true]:after{content:"−"}
-.detail>button[aria-expanded=true]{color:var(--gold)}
-.description{padding:0 0 20px 34px}
-.description p{margin:0 0 15px}
-.macro{width:100%;height:clamp(95px,8vw,140px);border-radius:12px;display:block;position:relative;overflow:hidden}
-.macro img{height:100%;object-fit:cover;transition:transform .5s}
-.macro:hover img{transform:scale(1.1)}
-.macro span{display:flex;gap:9px;align-items:center;position:absolute;bottom:10px;right:10px;background:#110c08dc;padding:7px 15px;border-radius:30px;font-size:13px}
-.macro span:before{content:"⊕";font-size:18px;line-height:1;color:var(--gold)}
-.parts .btn{margin-top:24px}
-.parts small{margin-top:14px}
-#campo{background:#100e0b;grid-template-columns:41% 52%;align-items:center;row-gap:44px}
-#field{touch-action:pan-x;cursor:ns-resize;user-select:none}
-.readings{display:flex;gap:10%;font-size:14px;margin:30px 0 10px}
-output{display:block;font:normal clamp(36px,3.8vw,78px)/1.25 Georgia,serif;letter-spacing:-.04em;color:#f4c778}
-.meter{background:#ffffff20;height:4px;border-radius:10px;overflow:hidden}
-.meter div{height:100%;background:linear-gradient(90deg,#9b6930,#ffc978)}
-.sample{display:flex;justify-content:center;gap:12px;margin-top:8px}
-.sample button{border-radius:32px;font-size:14px;padding:8px 18px;border:1px solid #fff3}
-.sample button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#f6bb6a0f}
-#compare{text-align:center;font-size:14px;color:#deceb2;margin:16px auto 0;max-width:450px}
-.notes{grid-column:1/-1}
-.notes details{border-block-start:1px solid #e2bb693d;padding:16px 0}
-.notes summary{cursor:pointer;color:#efd6a9}
-.notes p{max-width:80ch;margin-bottom:14px}
-.notes a{text-decoration:underline;color:#efd6a9}
-.notes small{font-size:14px;margin:8px 0 0}
-#closeup{max-width:none;width:min(94vw,1040px);padding:18px 22px 22px}
-#closeup h3{font:normal clamp(22px,3vw,36px) Georgia,serif;margin:0}
-#closeup .round{position:static;width:40px;height:40px;flex-shrink:0}
-#closeup .btn{width:auto;margin:0;padding:10px 20px}
-.viewport{position:relative;overflow:hidden;margin:16px 0;cursor:zoom-in;max-width:min(100%,82svh);aspect-ratio:1.5;margin-inline:auto;border-radius:10px}
-.viewport.zoom{cursor:move;touch-action:none}
-#big{height:100%;object-fit:cover;user-select:none;transform-origin:left top}
-#captionDetail{font-size:14px;text-align:center}
-@media(max-width:1000px){#camadas,#campo{grid-template-columns:48% 48%}.description{padding-left:0}}
-@media(max-width:760px){
-#camadas,#campo{display:flex;flex-direction:column;align-items:stretch;gap:0;background:#0c0907}
-.intro p{font-size:14px}
-.construction{max-width:450px}
-.assembly{margin:0 -3vw}
-.pin{width:35px;height:35px;font-size:12px}
-.parts{margin-top:5px}
-.sliderline{width:100%}
-.parts .btn{font-size:13px;padding:14px 18px;width:100%;gap:10px}
-#campo{background:#15110d}
-#campo .science{display:contents}
-#campo .instrument{display:contents}
-#field{order:1;margin:14px 0 0}
-.readings{order:2;justify-content:space-between;margin:12px 0 8px}
-.meter{order:3}
-#campo .sliderline{order:4;margin-top:8px}
-.sample{order:5}
-#compare{order:6}
-.science small{order:7}
-.notes{order:8;margin-top:24px}
-#closeup{padding:14px}
-}
-</style>
+<title>Barão dos Colchões • Colchões magnéticos em Maceió</title>
+<meta name="description" content="Colchões magnéticos em Maceió. Veja como é por dentro, tire suas dúvidas e fale com a Barão dos Colchões pelo WhatsApp.">
+<meta name="theme-color" content="#0d0704">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Durma como um Barão.">
+<meta property="og:description" content="Colchões magnéticos em Maceió. Fale com a Barão dos Colchões pelo WhatsApp.">
+<meta property="og:image" content="https://baraodoscolchoes.vercel.app/img/compartilhar.jpg">
+<link rel="preload" as="image" href="quarto.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
+<!-- Para trocar o WhatsApp: substitua 5582996022514 aqui e em site.js, e (82) 99602-2514 no rodapé. -->
 <body>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></defs></svg>
+<a class="pular" href="#camadas">Pular para o conteúdo</a>
 <main>
-<section class="hero" id="inicio">
-<header>
-<a href="#inicio" class="logo"><img src="logo.png" alt="Barão dos Colchões"></a>
-<nav aria-label="Menu principal"><a href="#camadas">Camadas</a><a href="#campo">Como funciona</a><a href="#escolha">Tamanhos</a><a href="#barao">A Barão</a></nav>
-<a class="btn" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Falar com a loja <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+<section class="abertura" id="inicio">
+<div class="fundo"><img src="quarto.webp" width="1536" height="1024" alt="" fetchpriority="high"><i class="abajur"></i></div>
+<header class="topo">
+<a href="#inicio"><img src="logo.png" alt="Barão dos Colchões"></a>
+<nav aria-label="Principal"><a href="#camadas">Por dentro</a><a href="#imas">Ímãs</a><a href="#loja">A loja</a></nav>
+<a class="bt claro" href="#pedido">Pedir preço</a>
 </header>
-<div class="visual" aria-hidden="true">
-<div class="scene active"><img src="inicio.webp" alt=""></div>
-<div class="scene"><img src="quarto.webp" alt=""></div>
-<div class="scene"><img src="camadas.webp" alt=""></div>
-</div>
-<div class="copy">
-<div class="label">Colchões TPT &nbsp;·&nbsp; Maceió, AL</div>
-<h1>Conforto<br><em>magnético.</em></h1>
-<p>Mais do que colchões, bem-estar para a sua vida.</p>
-<a class="btn gold" href="#camadas">Explorar as camadas <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
-</div>
-<div class="controls">
-<div class="row counter"><span id="current">01</span><span class="track"><b></b></span>03</div>
-<span id="caption" aria-live="polite">Visão geral</span>
-<button class="round" id="prev" aria-label="Imagem anterior"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
-<button class="round" id="next" aria-label="Próxima imagem"><svg><use href="#arrow"/></svg></button>
-</div>
+<h1>Durma como um <em>Barão.</em></h1>
+<div class="pe"><p>Colchões magnéticos em Maceió, com quem explica cada camada.</p><button class="luz" id="luz" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>Luz do quarto</span></button><a class="bt ouro" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
 </section>
-<section id="camadas" aria-label="Camadas do colchão">
-<div class="intro">
-<div class="label">Linha TPT Magnéticos</div>
-<h2>Por dentro do <em>colchão.</em></h2>
-<p>O acolchoado recebe o toque, a estrutura sustenta o corpo e os ímãs criam um campo magnético. Selecione uma camada para ver os detalhes.</p>
-</div>
-<div class="construction">
-<div class="assembly">
-<svg id="stack" viewBox="0 0 1254 1160" role="img" aria-label="Vista frontal do colchão em três camadas. Use a barra para separá-las.">
+
+<section class="camadas" id="camadas" aria-label="Por dentro do colchão">
+<div class="fixo">
+<svg viewBox="0 0 1254 1160" role="img" aria-label="Colchão que se abre em três camadas: tampo, manta com ímãs e base">
 <defs>
-<image id="piece" href="camadas.webp" width="1254" height="1254"/>
+<image id="peca" href="camadas.webp" width="1254" height="1254"/>
 <clipPath id="p1"><path d="M81 396 Q76 382 91 360 L225 162 Q240 137 288 137 Q470 128 554 124 L783 129 Q1000 100 1025 160 L1161 360 Q1176 383 1167 399 Q1177 425 1126 427 H128 Q75 426 81 396Z"/></clipPath>
 <clipPath id="p2"><path d="M88 655 L196 503 Q204 489 242 489 H1015 Q1040 488 1056 506 L1161 653 Q1172 680 1133 681 H122 Q78 682 88 655Z"/></clipPath>
 <clipPath id="p3"><path d="M83 901 Q79 889 90 876 L192 745 Q207 728 251 728 H1004 Q1045 728 1060 748 L1159 878 Q1169 894 1162 902 Q1176 972 1162 1080 Q1158 1105 1111 1104 H130 Q83 1105 82 1079 Q70 967 83 901Z"/></clipPath>
 </defs>
-<ellipse cx="627" cy="1100" rx="478" ry="12" fill="#bd7231" opacity=".48" style="filter:blur(25px)" id="shadow"/>
-<g class="piece" data-i="2"><use href="#piece" clip-path="url(#p3)"/></g>
-<g class="piece" data-i="1"><use href="#piece" clip-path="url(#p2)"/></g>
-<g class="piece" data-i="0"><use href="#piece" clip-path="url(#p1)"/></g>
+<g data-p="2" class="on"><use href="#peca" clip-path="url(#p3)"/></g>
+<g data-p="1" class="on"><use href="#peca" clip-path="url(#p2)"/></g>
+<g data-p="0" class="on"><use href="#peca" clip-path="url(#p1)"/></g>
 </svg>
-<button class="pin" style="--x:32%" aria-label="Tampo acolchoado">01</button>
-<button class="pin" style="--x:68%" aria-label="Camada magnética">02</button>
-<button class="pin" style="--x:29%" aria-label="Base de sustentação">03</button>
+<div>
+<div class="passos">
+<div class="on"><h2>Role para <em>abrir.</em></h2><p>Por fora, um colchão. Por dentro, três camadas.</p></div>
+<div><h2>O tampo <em>acolhe.</em></h2><p>Tecido e enchimento cedem sob o peso do corpo.</p><img src="tampo.webp" width="1536" height="1024" loading="lazy" alt="Costura e relevo do tecido, de perto"></div>
+<div><h2>Os ímãs <em>ficam aqui.</em></h2><p>Presos a uma manta logo abaixo do tampo.</p><img src="imas.webp" width="1536" height="1024" loading="lazy" alt="Ímãs em forma de disco presos à manta, de perto"></div>
+<div><h2>A base <em>sustenta.</em></h2><p>A espuma distribui o peso e recupera a forma.</p><img src="base.webp" width="1536" height="1024" loading="lazy" alt="Espuma e acabamento lateral, de perto"></div>
 </div>
-<div class="sliderline"><button id="join">Montar</button><input type="range" min="0" max="100" value="100" id="gap" aria-label="Separação das camadas"><button id="split">Separar</button></div>
+<div class="indice" role="group" aria-label="Ir para uma camada"><button type="button">Tampo</button><button type="button">Ímãs</button><button type="button">Base</button></div>
+<small>Imagem ilustrativa. Os materiais e a posição dos ímãs variam conforme o modelo.</small>
 </div>
-<div class="parts">
-<div class="detail">
-<button aria-controls="d1"><span>01</span>Tampo acolchoado</button>
-<div class="description" hidden id="d1">
-<p>O tecido e o enchimento cedem sob o peso do corpo. As costuras formam o relevo e mantêm o enchimento no lugar. A espessura do tampo influencia a distância até os ímãs.</p>
-<button class="macro"><img src="tampo.webp" alt="Relevo e costura do tecido"><span>Ampliar costura</span></button>
-</div></div>
-<div class="detail">
-<button aria-controls="d2"><span>02</span>Camada magnética</button>
-<div class="description" id="d2">
-<p>Neste exemplo, pequenos ímãs permanentes ficam presos a uma manta sob o tampo. Cada um gera um campo estático, mesmo com a cama vazia e sem energia elétrica.</p>
-<button class="macro"><img src="imas.webp" alt="Discos magnéticos distribuídos sobre a manta"><span>Ampliar ímãs</span></button>
-</div></div>
-<div class="detail">
-<button aria-controls="d3"><span>03</span>Base de sustentação</button>
-<div class="description" hidden id="d3">
-<p>Neste corte, a espuma se comprime para sustentar e distribuir o peso. Ao se levantar, ela recupera a forma. A firmeza vem dos materiais e da construção do colchão.</p>
-<button class="macro"><img src="base.webp" alt="Canto da espuma e acabamento lateral"><span>Ampliar espuma</span></button>
-</div></div>
-<a class="btn gold" href="#campo">Simular o campo magnético <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
-<small>Corte ilustrativo. Os materiais e a posição dos ímãs variam conforme o modelo.</small>
 </div>
 </section>
-<section id="campo">
-<div class="science">
-<div class="label">Experiência interativa</div>
-<h2>Como atuam<br>os <em>ímãs?</em></h2>
-<p>Ao deitar, você comprime o acolchoado e se aproxima dos ímãs. O campo já existe antes desse contato e atravessa a espuma e o tecido. Neste exemplo, ele fica mais fraco à medida que o sensor se afasta do disco.</p>
-<p>Arraste o sensor sobre um único ímã de exemplo. Compare a leitura a 5 e a 10 milímetros da superfície.</p>
-<div class="readings">
-<div>Distância do ímã<output id="distance" for="altitude">5 mm</output></div>
-<div>Campo relativo<output id="strength" for="altitude"></output></div>
-</div>
-<div class="meter"><div></div></div>
-<small>100% corresponde ao campo no centro da face do disco. Esta simulação usa dimensões hipotéticas e não mede um colchão da Barão.</small>
-</div>
-<div class="instrument">
-<svg id="field" viewBox="0 0 600 435" aria-label="Corte esquemático de um ímã com linhas de campo e sensor móvel sobre o centro da face superior" role="img">
-<defs>
-<linearGradient id="brass"><stop stop-color="#855122"/><stop offset=".3" stop-color="#ffebaf"/><stop offset=".55" stop-color="#c18a3b"/><stop offset=".92" stop-color="#f4ca74"/><stop offset="1" stop-color="#8f5626"/></linearGradient>
-<pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.1" fill="#f7dbab" opacity=".18"/></pattern>
-<radialGradient id="aura"><stop stop-color="#e7a340" stop-opacity=".24"/><stop offset="1" stop-color="#ce8021" stop-opacity="0"/></radialGradient>
-</defs>
-<ellipse cx="300" cy="252" rx="296" ry="210" fill="url(#aura)"/>
-<rect x="18" y="135" width="564" height="105" rx="9" fill="#e4c281" opacity=".09"/>
-<rect x="18" y="135" width="564" height="105" rx="9" fill="url(#dots)"/>
-<path d="M18 136 H582 M18 240 H582 M18 282 H582" stroke="#f0d096" opacity=".45"/>
-<g id="curves" fill="none" stroke="#f0b75d" stroke-width="1.6"></g>
-<rect x="230" y="240" width="140" height="42" rx="5" fill="url(#brass)"/>
-<g font-family="Arial,sans-serif" font-size="17" fill="#f6dfb3">
-<text x="300" y="267" text-anchor="middle" fill="#281603" font-weight="bold">ÍMÃ</text>
-<text x="26" y="122">Tampo</text>
-<text x="26" y="307">Base</text>
-<text x="300" y="425" text-anchor="middle" font-size="15" letter-spacing="2">LINHAS DE CAMPO</text>
-<path stroke="#f9d389" stroke-dasharray="4 6" d="M300 240V30"/>
-<g id="probe">
-<path d="M316 0H413" stroke="#fff2cb" stroke-width="1.6"/>
-<rect x="411" y="-18" width="114" height="36" rx="18" fill="#2a2116" stroke="#ad9058"/>
-<text x="468" y="6" text-anchor="middle">Sensor</text>
-<circle r="25" id="radiance" fill="#ffcb75" opacity=".3"/>
-<circle r="14" fill="#23170b" stroke="#f9ce77" stroke-width="2.5"/>
-<circle r="6" fill="#fff2d6"/>
-</g></g></svg>
-<div class="sliderline"><button data-mm="0">0 mm</button><input type="range" min="0" max="30" step="1" id="altitude" value="5" aria-label="Distância do sensor ao ímã, em milímetros"><button data-mm="30">30 mm</button></div>
-<div class="sample"><button data-mm="5">5 mm</button><button data-mm="10">10 mm</button><button data-mm="20">20 mm</button></div>
-<p id="compare"></p>
-</div>
-<div class="notes">
-<details><summary>Como foi feita a simulação?</summary>
-<p>O exemplo calcula o campo sobre o eixo de um único disco ideal, com 20 mm de diâmetro e 6 mm de espessura, magnetizado de uma face à outra. O valor em cada ponto é dividido pelo valor na superfície. As linhas douradas ilustram o formato do campo, que permanece estático enquanto o sensor se move.</p>
-<p>Em um colchão, os campos dos vários ímãs se somam conforme sua posição e orientação. As dimensões são hipotéticas. Para conhecer um modelo real, solicite a ficha técnica e as medições do fabricante.</p>
-<a href="https://www.supermagnete.it/eng/faq/How-do-you-calculate-the-magnetic-flux-density" target="_blank" rel="noopener">Consultar a fórmula para ímãs cilíndricos ↗</a></details>
-<details><summary>O campo magnético alivia dores?</summary>
-<p>Segundo o NCCIH, as pesquisas disponíveis não demonstram de forma conclusiva que ímãs estáticos aliviem dores. O Inmetro esclarece que a avaliação da espuma e do revestimento não comprova as demais propriedades anunciadas.</p>
-<a href="https://www.nccih.nih.gov/health/magnets-for-pain-what-you-need-to-know" target="_blank" rel="noopener">Pesquisa do NCCIH ↗</a> &nbsp; <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/colchoes-e-colchonetes-de-espuma/qual-a-posicao-do-inmetro-em-relacao-aos-colchoes-ou-colchonetes-chamados-de-terapeuticos" target="_blank" rel="noopener">Orientação do Inmetro ↗</a></details>
-<small>Ímãs podem interferir em marca-passos e outros dispositivos médicos. Se você usa um desses dispositivos, consulte sua equipe de saúde antes de experimentar um colchão magnético. <a target="_blank" rel="noopener" href="https://www.nccih.nih.gov/health/magnets-for-pain-what-you-need-to-know">NCCIH ↗</a></small>
+
+<section class="imas" id="imas">
+<div class="foco" id="foco"><img src="imas.webp" width="1536" height="1024" loading="lazy" alt="Discos magnéticos distribuídos sobre a manta, em imagem ilustrativa"></div>
+<div>
+<h2>Ímãs, <em>sem mistério.</em></h2>
+<dl>
+<dt>Precisa ligar na tomada?</dt><dd>Os ímãs, não. Eles são permanentes. O massageador, sim, usa energia.</dd>
+<dt>Alivia dores?</dt><dd>As pesquisas disponíveis não comprovam isso de forma conclusiva. Leia o que dizem o <a href="https://www.nccih.nih.gov/health/magnets-for-pain-what-you-need-to-know" target="_blank" rel="noopener">NCCIH</a> e o <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/colchoes-e-colchonetes-de-espuma/qual-a-posicao-do-inmetro-em-relacao-aos-colchoes-ou-colchonetes-chamados-de-terapeuticos" target="_blank" rel="noopener">Inmetro</a>.</dd>
+<dt>Quem deve evitar?</dt><dd>Quem usa marca-passo ou outro dispositivo médico deve consultar sua equipe de saúde antes de experimentar.</dd>
+</dl>
 </div>
 </section>
-<dialog id="closeup" aria-labelledby="closeTitle">
-<div class="row"><h3 id="closeTitle"></h3><button id="dismiss" class="round" aria-label="Fechar ampliação">×</button></div>
-<div class="viewport"><img alt="" id="big" draggable="false"></div>
-<div class="row lensbar"><button id="back" class="round" aria-label="Camada anterior">←</button><button id="lens" class="btn">Ampliar 2×</button><button id="forward" class="round" aria-label="Próxima camada">→</button></div>
-<p id="captionDetail"></p></dialog>
-<section id="escolha">
-<img src="quarto.webp" alt="Ambiente ilustrativo com colchão de tampo claro sobre uma base de madeira.">
-<div class="prefs">
-<div class="label">Atendimento personalizado</div>
-<h2>Qual é o seu<br><em>conforto?</em></h2>
-<p>Escolha suas preferências para consultar os modelos disponíveis com a equipe da Barão.</p>
-<form id="form">
-<fieldset><legend>Tamanho da cama</legend>
-<label><input type="radio" name="size" value="casal (138 × 188 cm)" checked><span><b>Casal</b>138 × 188 cm</span></label>
-<label><input type="radio" name="size" value="queen (158 × 198 cm)"><span><b>Queen</b>158 × 198 cm</span></label>
+
+<section class="pedido" id="pedido">
+<div class="planta"><h2>Comece a conversa <em>por aqui.</em></h2>
+<svg viewBox="-2 -2 202 202" role="img" aria-labelledby="medida"><rect id="folga" x="20" y="0" width="158" height="198" rx="5"/><rect id="cama" x="30" y="0" width="138" height="188" rx="5"/><rect class="tv" id="tv1" x="35" y="7" width="61" height="33" rx="8"/><rect class="tv" id="tv2" x="102" y="7" width="61" height="33" rx="8"/></svg>
+<p id="medida"></p></div>
+<form class="papo" id="form">
+<fieldset><legend>Qual tamanho você procura?</legend>
+<label><input type="radio" name="t" value="casal" checked><span>Casal</span></label>
+<label><input type="radio" name="t" value="queen"><span>Queen</span></label>
+<label><input type="radio" name="t" value=""><span>Ainda não sei</span></label>
 </fieldset>
-<fieldset><legend>Como você prefere o colchão?</legend>
-<label><input type="radio" name="touch" value="Prefiro um toque macio."><span>Macio</span></label>
-<label><input type="radio" name="touch" value="Prefiro um toque firme."><span>Firme</span></label>
-<label><input type="radio" name="touch" value="Gostaria de ajuda para escolher a firmeza." checked><span>Tenho dúvida</span></label>
+<fieldset><legend>Prefere um toque macio ou firme?</legend>
+<label><input type="radio" name="f" value="macio"><span>Macio</span></label>
+<label><input type="radio" name="f" value="firme"><span>Firme</span></label>
+<label><input type="radio" name="f" value="" checked><span>Quero ajuda</span></label>
 </fieldset>
-<button class="btn black" type="submit">Consultar no WhatsApp <svg><use href="#arrow"/></svg></button>
-<small>A mensagem abre pronta no WhatsApp e você confirma o envio. Medidas de referência; consulte outras opções com a loja.</small>
+<output id="resposta" aria-live="polite"></output>
+<button class="bt ouro" type="submit">Enviar no WhatsApp</button>
 </form>
+</section>
+
+<section class="loja" id="loja">
+<div class="galeria">
+<img class="on" src="img/fachada.jpg" width="1200" height="1200" loading="lazy" alt="Fabricio Carvalho em frente à fachada da Barão dos Colchões">
+<img src="img/colchoes.jpg" width="1000" height="1054" loading="lazy" alt="Colchões com base, cabeceiras e travesseiros em exposição na loja">
+<img src="img/p-massagem.jpg" width="900" height="900" loading="lazy" alt="Mão segura o controle com fio do massageador ao lado de um colchão">
+<img src="img/p-cabeceira.jpg" width="900" height="900" loading="lazy" alt="Cabeceira cinza com acabamento de botões e dois travesseiros">
+</div>
+<div>
+<h2>Pode entrar. O <em>Fabricio</em> mostra tudo.</h2>
+<p>Fabricio Carvalho é o CEO da Barão. Veja os modelos de perto, ligue o massageador e pergunte o que quiser.</p>
+<a class="bt preto" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Pedir endereço e horário</a>
+<div class="fotos" role="group" aria-label="Fotos da loja"><button type="button" aria-pressed="true">Fachada</button><button type="button" aria-pressed="false">Colchões</button><button type="button" aria-pressed="false">Massageador</button><button type="button" aria-pressed="false">Cabeceiras</button></div>
 </div>
 </section>
-<section id="barao">
-<figure class="fachada"><img src="img/fachada.jpg" width="1200" height="1200" loading="lazy" alt="Fabricio Carvalho em frente à fachada da Barão dos Colchões"></figure>
-<div class="recebe">
-<div class="label">A Barão de perto</div>
-<h2>Quem recebe você é o <em>Fabricio.</em></h2>
-<p>Fabricio Carvalho é o CEO da Barão dos Colchões. Na loja, ele mostra os modelos, liga o massageador e explica como cada um funciona.</p>
-<a class="btn gold" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Pedir endereço e horário <svg><use href="#arrow"/></svg></a>
+
+<section class="convite" id="contato">
+<img src="inicio.webp" width="1774" height="887" loading="lazy" alt="">
+<div>
+<h2>Venha <em>deitar</em> antes de decidir.</h2>
+<p>Mais de 12 mil clientes, segundo o Instagram da loja.</p>
+<a class="bt ouro" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Marcar minha visita</a>
 </div>
-<div class="fotos">
-<figure><img src="img/p-massagem.jpg" width="900" height="900" loading="lazy" alt="Mão segura o controle com fio do massageador ao lado de um colchão"><figcaption>O controle do massageador</figcaption></figure>
-<figure><img src="img/colchoes.jpg" width="1000" height="1054" loading="lazy" alt="Colchões com base, cabeceiras e travesseiros em exposição"><figcaption>Colchões em exposição na loja</figcaption></figure>
-</div>
-</section>
-<section id="loja">
-<div class="label">Barão dos Colchões • Maceió, AL</div>
-<h2>Mais de <em>12 mil</em><br>clientes satisfeitos.</h2>
-<p>Conheça nossa loja em Maceió. Além dos colchões TPT magnéticos, você encontra opções de box baú e sofás.</p>
-<div class="row"><a class="btn gold" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Falar com a loja <svg><use href="#arrow"/></svg></a>
-<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/baraodoscolchoesmagneticos/reels/">Ver vídeos no Instagram <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a></div>
-<small>Número de clientes informado pela Barão em seu perfil no Instagram.</small>
 </section>
 </main>
 <footer>
-<a class="logo" href="#inicio"><img src="logo.png" alt="Barão dos Colchões"></a>
-<a href="https://www.instagram.com/baraodoscolchoesmagneticos/" target="_blank" rel="noopener">@baraodoscolchoesmagneticos</a>
+<a href="#inicio"><img src="logo.png" alt="Barão dos Colchões, voltar ao topo" loading="lazy"></a>
 <a href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">WhatsApp (82) 99602-2514</a>
-<a href="#inicio">Voltar ao topo <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a>
+<a href="https://www.instagram.com/baraodoscolchoesmagneticos/" target="_blank" rel="noopener">@baraodoscolchoesmagneticos</a>
+<small>As imagens dos colchões são ilustrativas.</small>
 </footer>
-<script>
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-let current=0;
-function show(n){
- current=(n+3)%3;
- all('.scene').forEach((el,i)=>el.classList.toggle('active',i===current));
- $('#current').textContent='0'+(current+1);
- $('.track b').style.width=(current+1)*100/3+'%';
- $('#caption').textContent=['Visão geral','No quarto','Por dentro'][current];
-}
-$('#prev').onclick=()=>show(current-1);
-$('#next').onclick=()=>show(current+1);
-let start;
-$('.hero').addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
-$('.hero').addEventListener('touchend',e=>{
- if(!start)return;
- let point=e.changedTouches[0],dx=point.clientX-start.clientX;
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(point.clientY-start.clientY)*1.6)show(current+(dx<0?1:-1));
- start=null;
-},{passive:true});
-const pins=all('.pin'), layers=all('.detail>button'), gap=$('#gap');
-const texts=['As linhas de costura acompanham as ondulações do tampo. Amplie para observar a trama do tecido.','Os discos representam os ímãs fixados na manta. A quantidade e o espaçamento dependem do modelo.','A área clara representa a espuma de suporte. Observe os pequenos poros e o acabamento lateral.'];
-let selected=1;
-const level=(el,v)=>el.style.setProperty('--progress',v+'%');
-function spread(v,manual=false){
- gap.value=v;
- const f=Number(gap.value)/100;
- const pos=[235*(1-f)-20,-8*(1-f)-20,-230*(1-f)-20];
- $('.assembly').classList.toggle('sliding',manual);
- all('.piece').forEach(el=>{
- const i=Number(el.dataset.i);
- el.style.transform='translateY('+pos[i]+'px)';
- pins[i].style.setProperty('--y',100*([270,592,982][i]+pos[i])/1160+'%');
- pins[i].hidden=i===1&&f<.48;
- });
- $('#shadow').style.transform='translateY('+pos[2]+'px)';
- level(gap,100*f);
- gap.setAttribute('aria-valuetext',gap.value+'% de abertura');
-}
-gap.oninput=()=>spread(gap.value,true);
-gap.onchange=()=>$('.assembly').classList.remove('sliding');
-$('#join').onclick=()=>spread(0);
-$('#split').onclick=()=>spread(100);
-function layer(n){
- selected=n;
- if(Number(gap.value)<60)spread(100);
- layers.forEach((btn,i)=>{
- btn.setAttribute('aria-expanded',String(i===n));
- btn.nextElementSibling.hidden=i!==n;
- pins[i].setAttribute('aria-pressed',String(i===n));
- });
- all('.piece').forEach(el=>el.classList.toggle('active',Number(el.dataset.i)===n));
-}
-all('.piece').forEach(el=>el.onclick=()=>layer(Number(el.dataset.i)));
-layers.forEach((btn,i)=>{pins[i].onclick=btn.onclick=()=>layer(i)});
-spread(100);layer(1);
-if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
- spread(0,true);
- const appear=new IntersectionObserver(entries=>{
- if(entries.some(e=>e.isIntersecting)){
-  appear.disconnect();
-  if(gap.value==='0')requestAnimationFrame(()=>requestAnimationFrame(()=>spread(100)));
- }
- },{threshold:.18});
- appear.observe($('.assembly'));
-}
-const closeup=$('#closeup'), vp=$('.viewport'), big=$('#big');
-let zoom=false,dx=0,dy=0,drag=null;
-function pan(x,y){
- dx=Math.min(0,Math.max(-vp.clientWidth,x));
- dy=Math.min(0,Math.max(-vp.clientHeight,y));
- big.style.transform=zoom?'translate('+dx+'px,'+dy+'px) scale(2)':'none';
-}
-function magnify(on,x=vp.clientWidth/2,y=vp.clientHeight/2){
- zoom=on;vp.classList.toggle('zoom',on);
- $('#lens').textContent=on?'Reduzir':'Ampliar 2×';
- pan(-x,-y);
-}
-function detail(i){
- layer((i+3)%3);
- const photo=all('.macro img')[selected];
- big.src=photo.src;big.alt=photo.alt;
- $('#closeTitle').textContent=layers[selected].textContent.slice(2);
- $('#captionDetail').textContent=texts[selected];
- magnify(false);
- if(!closeup.open)closeup.showModal();
-}
-all('.macro').forEach((el,i)=>el.onclick=()=>detail(i));
-$('#dismiss').onclick=()=>closeup.close();
-$('#back').onclick=()=>detail(selected-1);
-$('#forward').onclick=()=>detail(selected+1);
-$('#lens').onclick=()=>magnify(!zoom);
-vp.onpointerdown=e=>{
- vp.setPointerCapture(e.pointerId);
- drag={x:e.clientX,y:e.clientY,dx,dy};
-};
-vp.onpointermove=e=>{
- if(drag&&zoom)pan(drag.dx+e.clientX-drag.x,drag.dy+e.clientY-drag.y);
-};
-vp.onpointerup=e=>{
- if(!drag)return;
- const b=vp.getBoundingClientRect();
- if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)magnify(!zoom,e.clientX-b.left,e.clientY-b.top);
- drag=null;
-};
-vp.onpointercancel=()=>drag=null;
-window.addEventListener('resize',()=>{if(closeup.open)magnify(false)});
-closeup.onkeydown=e=>{
- if(e.key==='ArrowLeft')detail(selected-1);
- if(e.key==='ArrowRight')detail(selected+1);
-};
-const range=$('#altitude'), field=$('#field');
-// Campo axial de um disco de raio 10 mm e espessura 6 mm. O fator Br/2 se cancela na razão.
-function axial(z){return (6+z)/Math.hypot(10,6+z)-z/Math.hypot(10,z)}
-function readAt(v){
- range.value=Math.round(Math.max(0,Math.min(30,v)));
- const z=Number(range.value), pct=100*axial(z)/axial(0);
- const formatted=pct.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
- $('#distance').textContent=z+' mm';
- $('#strength').textContent=formatted;
- range.setAttribute('aria-valuetext',z+' milímetros, campo relativo de '+formatted);
- level(range,100*z/30);
- $('#probe').setAttribute('transform','translate(300 '+(240-z*7)+')');
- $('#radiance').setAttribute('r',18+Math.sqrt(pct)*1.7);
- $('.meter div').style.width=pct+'%';
- all('[data-mm]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.mm)===z)));
- $('#compare').textContent=z===0?'O sensor está na superfície do ímã, o ponto de referência.':'A '+z+' mm da face do disco, o campo equivale a '+formatted+' do valor na superfície.';
-}
-for(const side of [-1,1])for(let i=0;i<7;i++){
- const x=300+side*(65-8*i), r=300+side*(112+34*i),h=40+i*23;
- const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
- curve.setAttribute('d','M'+x+' 240 C'+x+' '+(240-h)+' '+r+' '+(240-h)+' '+r+' 261 C'+r+' '+(282+h*.82)+' '+x+' '+(282+h*.82)+' '+x+' 282');
- curve.setAttribute('opacity',.93-i*.11);
- $('#curves').appendChild(curve);
-}
-range.oninput=()=>readAt(Number(range.value));
-all('[data-mm]').forEach(b=>b.onclick=()=>readAt(Number(b.dataset.mm)));
-function locate(e){
- const bounds=field.getBoundingClientRect();
- const y=(e.clientY-bounds.top)*435/bounds.height;
- readAt((240-y)/7);
-}
-field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);locate(e)};
-field.onpointermove=e=>{if(field.hasPointerCapture(e.pointerId))locate(e)};
-field.onpointerup=e=>{field.releasePointerCapture(e.pointerId)};
-readAt(5);
-// Para trocar o WhatsApp, substitua 5582996022514 neste arquivo.
-$('#form').onsubmit=e=>{
- e.preventDefault();
- const data=new FormData(e.currentTarget);
- const texto='Olá, Barão! Gostaria de conhecer os colchões TPT magnéticos no tamanho '+data.get('size')+'. '+data.get('touch')+' Quais modelos e valores estão disponíveis?';
- window.open('https://wa.me/5582996022514?text='+encodeURIComponent(texto),'_blank','noopener');
-};
-</script>
+<a class="bt ouro atalho" id="atalho" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<script src="site.js"></script>
 </body>
 </html>
