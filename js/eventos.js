@@ -4,7 +4,7 @@ import { intencoes } from './mensagens.js';
 
 const nomes = ['view_layers', 'view_product', 'start_quiz', 'finish_quiz', 'request_price', 'request_visit', 'click_whatsapp'];
 const permitidos = {
-  origem: ['topo', 'abertura', 'guia', 'modelos', 'camadas', 'imas', 'loja', 'duvidas', 'contato', 'atalho', 'previa'],
+  origem: ['topo', 'abertura', 'guia', 'modelos', 'camadas', 'imas', 'loja', 'toque', 'duvidas', 'contato', 'atalho', 'previa'],
   intencao: intencoes,
   modo: ['previa', 'real'],
 };

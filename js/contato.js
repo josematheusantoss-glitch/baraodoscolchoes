@@ -42,7 +42,7 @@ export function iniciarContato({ config, selecao, registrar, produtoPorId }) {
     const m = montar(el), abre = real && Boolean(m.link);
     const dados = { origem: el.dataset.origem, intencao: m.intencao, modo: abre ? 'real' : 'previa', produto: el.dataset.produto };
     if (el.dataset.origem === 'guia') registrar('finish_quiz', dados);
-    registrar(m.intencao === 'visita' ? 'request_visit' : ['preco', 'guia'].includes(m.intencao) ? 'request_price' : '', dados);
+    registrar(['visita', 'comparar'].includes(m.intencao) ? 'request_visit' : ['preco', 'guia'].includes(m.intencao) ? 'request_price' : '', dados);
     if (abre) {
       registrar('click_whatsapp', dados);
       /* Alternativa: se a página continuar à vista, o aplicativo provavelmente não abriu. */
@@ -85,6 +85,8 @@ export function iniciarAtalho() {
   /* A prévia do guia fica logo acima do botão: o atalho não pode cobrir o texto. */
   new IntersectionObserver(([x]) => { x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target); decidir(); }).observe(document.querySelector('.resumo'));
   observar();
+  /* No guia do sono não há chamada de venda junto ao conteúdo de saúde. */
+  new IntersectionObserver(([x]) => { x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target); decidir(); }, { rootMargin: '-35% 0px -35% 0px' }).observe(document.getElementById('sono'));
   document.querySelectorAll('dialog').forEach(d => new MutationObserver(decidir).observe(d, { attributeFilter: ['open'] }));
   window.visualViewport?.addEventListener('resize', decidir);
   return { observar };

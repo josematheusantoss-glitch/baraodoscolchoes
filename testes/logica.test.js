@@ -16,6 +16,8 @@ test('mensagens pedidas no plano', () => {
   assert.equal(criarMensagem('preco', { tamanho: 'queen', firmeza: 'firme', atendimento: 'fotos' }), 'Olá! Procuro um colchão queen com toque firme. Podem me mandar fotos e valores?');
   assert.equal(criarMensagem('tecnologia'), 'Olá! Vi a demonstração dos ímãs. Quais modelos têm essa tecnologia?');
   assert.equal(criarMensagem('visita'), 'Olá! Quero experimentar um colchão. Quais modelos estão expostos na loja?');
+  assert.equal(criarMensagem('comparar'), 'Olá, Barão! Quero comparar os colchões e experimentar diferentes níveis de firmeza. Quais opções posso conhecer na loja?');
+  assert.match(criarMensagem('comparar', { tamanho: 'king', firmeza: 'firme' }), /colchões no tamanho king e/);
   assert.equal(criarMensagem('entrega'), 'Olá! Quero saber o prazo e o custo de entrega para a minha região.');
 });
 

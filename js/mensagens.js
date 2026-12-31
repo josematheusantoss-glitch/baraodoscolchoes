@@ -6,7 +6,7 @@ export const opcoes = {
   conjunto: ['colchao', 'base', 'completo'],
   atendimento: ['fotos', 'visita'],
 };
-export const intencoes = ['preco', 'guia', 'visita', 'tecnologia', 'entrega', 'condicoes', 'disponibilidade', 'contato'];
+export const intencoes = ['preco', 'guia', 'visita', 'tecnologia', 'entrega', 'condicoes', 'disponibilidade', 'comparar', 'contato'];
 
 const interesses = {
   imas: 'Tenho interesse nos ímãs.',
@@ -45,6 +45,8 @@ export function criarMensagem(intencao, escolhas = {}, produto = null) {
       return 'Olá! Qual é o desconto à vista e a garantia dos colchões?';
     case 'disponibilidade':
       return `Olá! ${nome ? `O ${nome} está disponível` : e.tamanho ? `Quais colchões no tamanho ${e.tamanho} vocês têm disponíveis` : 'Quais colchões vocês têm disponíveis'}?`;
+    case 'comparar':
+      return `Olá, Barão! Quero comparar os colchões${e.tamanho ? ` no tamanho ${e.tamanho}` : ''} e experimentar diferentes níveis de firmeza. Quais opções posso conhecer na loja?`;
     case 'contato':
       return 'Olá, Barão! Vim pelo site e quero falar com a equipe.';
   }
