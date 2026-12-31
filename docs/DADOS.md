@@ -7,14 +7,18 @@
 | `modo` | `'demonstracao'` mostra a mensagem na tela. `'comercial'` abre o WhatsApp. |
 | `contato.whatsapp` | Número com 55 e DDD, só dígitos. |
 | `contato.whatsappVisivel` | Número escrito para leitura. Atualize junto, também no fim do `index.html`. |
-| `loja.endereco`, `loja.horario`, `loja.clientes` | `null` esconde. Um texto entre aspas mostra. |
 | `recursos.sensor`, `recursos.massagem` | `false` remove a demonstração. |
 | `titulo` | `'a'` ou `'b'`. Para ver sem trocar: `?titulo=b`. |
 
+Endereço, horário, pagamento e "Segue o líder" ficam no `index.html`. O endereço e o horário aparecem em dois lugares: na seção da loja e no bloco `application/ld+json`, lido pelo Google.
+
 ## Produtos: `dados/catalogo.json`
 
+Cada produto publicado ganha um espaço em tela cheia, na ordem do arquivo. A primeira foto vira o fundo; as outras abrem em "Ver fotos de perto".
+Para ver um exemplo pronto: `node ferramentas/servidor.mjs --porta 4175 --catalogo testes/cenarios/exemplo.json`.
+
 Um produto só aparece com `"publicado": true`, `id` e `nome`. Para tirar do site, use `false`.
-Campo desconhecido fica `null`: o site mostra "Consultar valor", "Consultar disponibilidade" ou "Consultar entrega".
+Campo desconhecido fica `null`: o site mostra "Consultar valor", "Consultar disponibilidade" ou "Consultar prazo de entrega".
 O exemplo abaixo mostra o formato, não um produto real.
 
 ```json
@@ -23,6 +27,7 @@ O exemplo abaixo mostra o formato, não um produto real.
   "produtos": [{
     "id": "codigo-sem-espacos",
     "nome": "Nome comercial",
+    "frase": null,
     "publicado": false,
     "firmeza": "macio ou firme",
     "altura": null,
@@ -30,7 +35,7 @@ O exemplo abaixo mostra o formato, não um produto real.
     "conjunto": ["colchao", "base", "completo"],
     "garantia": null,
     "prazo": null,
-    "foto": { "src": "img/arquivo.webp", "alt": "Descrição", "largura": 800, "altura": 600, "ilustrativa": false },
+    "fotos": [{ "src": "img/arquivo.webp", "titulo": "Vista geral", "alt": "Descrição", "largura": 1600, "altura": 1067, "ilustrativa": false }],
     "variantes": [
       { "tamanho": "casal", "preco": null, "precoValidoAte": "AAAA-MM-DD", "estoque": null }
     ]
@@ -38,6 +43,7 @@ O exemplo abaixo mostra o formato, não um produto real.
 }
 ```
 
+- `tamanho`: `solteiro`, `casal`, `queen` ou `king`.
 - `tecnologias`: `true`, `false` ou `null`. `null` nunca conta como "tem".
 - `estoque`: `"disponivel"`, `"esgotado"` ou `null`.
 - `preco`: número sem R$. Depois de `precoValidoAte`, volta a "Consultar valor".

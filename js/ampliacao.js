@@ -1,13 +1,13 @@
 /* Ampliação das camadas: zoom, arraste, setas, Escape e retorno do foco. */
 const $ = id => document.getElementById(id);
-const imagens = [
+const camadas = [
   { src: 'tampo.webp', titulo: 'Tampo', alt: 'Costura e relevo do tecido, de perto' },
   { src: 'imas.webp', titulo: 'Ímãs', alt: 'Discos magnéticos presos à manta, de perto' },
   { src: 'base.webp', titulo: 'Base', alt: 'Espuma e acabamento lateral, de perto' },
 ];
 export function iniciarAmpliacao() {
   const d = $('ampliada'), area = $('janela'), img = $('ampliada-img');
-  let atual = 0, zoom = 1, x = 0, y = 0, toque = null, origem = null;
+  let imagens = camadas, atual = 0, zoom = 1, x = 0, y = 0, toque = null, origem = null;
 
   function mover(nx, ny) {
     const lx = area.clientWidth * (zoom - 1) / 2, ly = area.clientHeight * (zoom - 1) / 2;
@@ -24,11 +24,12 @@ export function iniciarAmpliacao() {
     atual = (i + imagens.length) % imagens.length;
     const m = imagens[atual];
     img.src = m.src; img.alt = m.alt; $('ampliada-titulo').textContent = m.titulo;
+    $('ampliada-nota').hidden = m.ilustrativa === false;
+    $('ampliada-antes').hidden = $('ampliada-depois').hidden = imagens.length < 2;
     aproximar(1);
   }
-  document.querySelectorAll('[data-lupa]').forEach(b => b.addEventListener('click', () => {
-    origem = b; mostrar(Number(b.dataset.lupa)); d.showModal();
-  }));
+  const abrir = (lista, i, botao) => { imagens = lista; origem = botao; mostrar(i); d.showModal(); };
+  document.querySelectorAll('[data-lupa]').forEach(b => b.addEventListener('click', () => abrir(camadas, Number(b.dataset.lupa), b)));
   $('ampliada-fechar').addEventListener('click', () => d.close());
   d.addEventListener('close', () => origem?.focus({ preventScroll: true }));
   $('ampliada-antes').addEventListener('click', () => mostrar(atual - 1));
@@ -48,4 +49,5 @@ export function iniciarAmpliacao() {
     toque = null;
   });
   area.addEventListener('pointercancel', () => { toque = null; });
+  return abrir;
 }

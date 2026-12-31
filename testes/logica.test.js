@@ -15,21 +15,21 @@ test('mensagens pedidas no plano', () => {
   assert.equal(criarMensagem('preco'), 'Olá, Barão! Quais modelos de colchão magnético vocês têm e quanto custam?');
   assert.equal(criarMensagem('preco', { tamanho: 'queen', firmeza: 'firme', atendimento: 'fotos' }), 'Olá! Procuro um colchão queen com toque firme. Podem me mandar fotos e valores?');
   assert.equal(criarMensagem('tecnologia'), 'Olá! Vi a demonstração dos ímãs. Quais modelos têm essa tecnologia?');
-  assert.equal(criarMensagem('visita'), 'Olá! Quero experimentar um colchão. Podem confirmar o endereço e os horários para visita?');
+  assert.equal(criarMensagem('visita'), 'Olá! Quero experimentar um colchão. Quais modelos estão expostos na loja?');
   assert.equal(criarMensagem('entrega'), 'Olá! Quero saber o prazo e o custo de entrega para a minha região.');
 });
 
-test('nove combinações de tamanho e firmeza', () => {
+test('todas as combinações de tamanho e firmeza', () => {
   const vistas = new Set();
-  for (const tamanho of ['', 'casal', 'queen']) for (const firmeza of ['', 'macio', 'firme']) {
+  for (const tamanho of ['', 'solteiro', 'casal', 'queen', 'king']) for (const firmeza of ['', 'macio', 'firme']) {
     const m = criarMensagem('guia', { tamanho, firmeza });
-    for (const t of ['casal', 'queen']) assert.equal(m.includes(t), t === tamanho, m);
+    for (const t of ['solteiro', 'casal', 'queen', 'king']) assert.equal(m.includes(t), t === tamanho, m);
     for (const f of ['macio', 'firme']) assert.equal(m.includes(`toque ${f}`), f === firmeza, m);
     if (!tamanho || !firmeza) assert.match(m, /ajuda/);
     assert.doesNotMatch(m, /undefined|null|\s{2}/);
     vistas.add(m);
   }
-  assert.equal(vistas.size, 9);
+  assert.equal(vistas.size, 15);
 });
 
 test('valor fora da lista não entra na mensagem', () => {
@@ -69,7 +69,7 @@ test('catálogo público vazio, incompleto, esgotado e com falha', async () => {
   const [p] = cenario('incompleto').produtos;
   assert.equal(textoPreco(p), 'Consultar valor');
   assert.equal(textoEstoque(p), 'Consultar disponibilidade');
-  assert.equal(textoPrazo(p), 'Consultar entrega para minha região');
+  assert.equal(textoPrazo(p), 'Consultar prazo de entrega');
   const e = cenario('esgotado').produtos;
   assert.equal(estoque(e[0]), 'esgotado');
   assert.deepEqual(recomendar(e, { tamanho: 'queen' }), []);

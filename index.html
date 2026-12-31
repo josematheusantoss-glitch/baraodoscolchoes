@@ -12,6 +12,11 @@
 <meta property="og:title" content="Durma como um Barão.">
 <meta property="og:description" content="Colchões magnéticos em Maceió. Compare tamanhos e peça fotos e valores.">
 <meta property="og:image" content="https://baraodoscolchoes.vercel.app/img/compartilhar.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FurnitureStore","name":"Barão dos Colchões","telephone":"+55 82 99602-2514","image":"https://baraodoscolchoes.vercel.app/img/compartilhar.jpg",
+"address":{"@type":"PostalAddress","streetAddress":"Av. Gov. Lamenha Filho, 1845, Galeria Lara e Gabriel, Feitosa","addressLocality":"Maceió","addressRegion":"AL","postalCode":"57043-000","addressCountry":"BR"},
+"openingHours":["Mo-Fr 08:30-18:00","Sa 08:30-14:00"],"areaServed":"Maceió e região","sameAs":"https://www.instagram.com/baraodoscolchoesmagneticos/"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
@@ -45,14 +50,16 @@
 <section class="escolha" id="escolha">
 <div class="planta">
 <h2>Comece a conversa <em>por aqui.</em></h2>
-<svg viewBox="-2 -2 202 202" role="img" aria-labelledby="medida"><rect id="folga" x="20" y="0" width="158" height="198" rx="5"/><rect id="cama" class="vaga" x="30" y="0" width="138" height="188" rx="5"/><rect class="tv" id="tv1" x="35" y="7" width="61" height="33" rx="8"/><rect class="tv" id="tv2" x="102" y="7" width="61" height="33" rx="8"/></svg>
-<p id="medida">Medidas de referência: casal com 138 × 188 cm e queen com 158 × 198 cm.</p>
+<svg viewBox="-2 -2 202 208" role="img" aria-labelledby="medida"><rect id="folga" x="2.5" y="0" width="193" height="203" rx="5"/><rect id="cama" class="vaga" x="30" y="0" width="138" height="188" rx="5"/><rect class="tv" id="tv1" x="35" y="7" width="61" height="33" rx="8"/><rect class="tv" id="tv2" x="102" y="7" width="61" height="33" rx="8"/></svg>
+<p id="medida">Do solteiro ao king, temos todos os tamanhos. O tracejado é o king.</p>
 </div>
 <form id="guia" class="so-js">
 <fieldset><legend>Qual tamanho você procura?</legend>
 <label><input type="radio" name="tamanho" value="" checked><span>Ainda não sei</span></label>
+<label><input type="radio" name="tamanho" value="solteiro"><span>Solteiro</span></label>
 <label><input type="radio" name="tamanho" value="casal"><span>Casal</span></label>
 <label><input type="radio" name="tamanho" value="queen"><span>Queen</span></label>
+<label><input type="radio" name="tamanho" value="king"><span>King</span></label>
 </fieldset>
 <fieldset><legend>Prefere um toque macio ou firme?</legend>
 <label><input type="radio" name="firmeza" value="" checked><span>Quero ajuda</span></label>
@@ -89,7 +96,7 @@
 </section>
 
 <section class="modelos" id="modelos">
-<h2>Modelos <em>e valores.</em></h2>
+<h2>Um espaço para <em>cada colchão.</em></h2>
 <div id="catalogo" aria-live="polite">
 <p>A equipe confirma modelos, valores e disponibilidade no atendimento.</p>
 </div>
@@ -170,9 +177,11 @@
 </div>
 <div>
 <h2>Pode entrar. A <em>casa</em> é sua.</h2>
-<p>Estas fotos são da nossa loja em Maceió. Na fachada, Fabricio Carvalho, CEO da Barão. Combine a visita pelo WhatsApp e confirme antes quais modelos estão expostos.</p>
-<p id="endereco" hidden></p>
-<a class="bt preto" href="#contato" data-acao="visita" data-origem="loja">Consultar uma visita</a>
+<p>Na fachada, Fabricio Carvalho, CEO da Barão. Venha conhecer os colchões de perto.</p>
+<address>Galeria Lara e Gabriel<br>Av. Gov. Lamenha Filho, 1845, Feitosa<br>Maceió, AL, 57043-000</address>
+<p class="horario">Segunda a sexta, das 8h30 às 18h<br>Sábado, das 8h30 às 14h</p>
+<div class="acoes"><a class="bt preto" href="#contato" data-acao="visita" data-origem="loja">Combinar uma visita</a>
+<a class="texto" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%C3%A3o%20dos%20Colch%C3%B5es%2C%20Av.%20Gov.%20Lamenha%20Filho%2C%201845%2C%20Feitosa%2C%20Macei%C3%B3%20-%20AL" target="_blank" rel="noopener">Ver no mapa</a></div>
 <div class="fotos so-js" role="group" aria-label="Fotos da loja"><button type="button" aria-pressed="true">Fachada</button><button type="button" aria-pressed="false">Colchões</button><button type="button" aria-pressed="false">Massageador</button><button type="button" aria-pressed="false">Cabeceiras</button></div>
 </div>
 </section>
@@ -180,10 +189,10 @@
 <section class="duvidas" id="duvidas">
 <h2>Antes de <em>comprar.</em></h2>
 <div>
-<details><summary>Quais são as medidas?</summary><p>Como referência, casal tem 138 × 188 cm e queen tem 158 × 198 cm. Meça o quarto e confirme com a equipe a medida do modelo que você escolher.</p></details>
-<details><summary>Vocês entregam na minha região?</summary><p>Prazo e custo dependem do endereço e do modelo. Pergunte sem compromisso.</p><a class="texto" href="#contato" data-acao="entrega" data-origem="duvidas">Consultar entrega para minha região</a></details>
-<details><summary>Como posso pagar e qual é a garantia?</summary><p>As condições variam conforme o modelo, e a equipe informa antes da compra.</p><a class="texto" href="#contato" data-acao="condicoes" data-origem="duvidas">Perguntar sobre pagamento e garantia</a></details>
-<details><summary>Posso experimentar antes?</summary><p>Consulte o endereço, o horário e os modelos expostos. A visita só fica marcada quando a equipe confirmar.</p><a class="texto" href="#contato" data-acao="visita" data-origem="duvidas">Consultar uma visita</a></details>
+<details><summary>Quais são as medidas?</summary><p>Como referência: solteiro 88 × 188 cm, casal 138 × 188 cm, queen 158 × 198 cm e king 193 × 203 cm. Meça o quarto e confirme com a equipe a medida do modelo que você escolher.</p></details>
+<details><summary>Vocês entregam na minha região?</summary><p>Entregamos em toda Maceió e região. O prazo depende do modelo.</p><a class="texto" href="#contato" data-acao="entrega" data-origem="duvidas">Consultar prazo de entrega</a></details>
+<details><summary>Como posso pagar?</summary><p>Aceitamos todas as formas de pagamento, como crédito e débito. À vista tem desconto. A garantia varia conforme o modelo.</p><a class="texto" href="#contato" data-acao="condicoes" data-origem="duvidas">Perguntar sobre desconto e garantia</a></details>
+<details><summary>Posso experimentar antes?</summary><p>Pode. A loja fica na Galeria Lara e Gabriel, no Feitosa. Antes de vir, pergunte se o modelo que você quer está exposto.</p><a class="texto" href="#contato" data-acao="visita" data-origem="duvidas">Combinar uma visita</a></details>
 </div>
 </section>
 
@@ -191,7 +200,7 @@
 <img src="img/inicio-900.webp" srcset="img/inicio-900.webp 900w, img/inicio-1600.webp 1600w" sizes="(max-width:900px) 100vw, 86vw" width="1774" height="887" loading="lazy" alt="Colchão da Barão, em imagem ilustrativa">
 <div>
 <h2>Venha <em>deitar</em> antes de decidir.</h2>
-<p id="clientes" hidden></p>
+<p class="lider"><strong>Segue o líder.</strong> O líder do segmento em Alagoas.</p>
 <div class="acoes">
 <a class="bt ouro so-js" href="#contato" data-acao="contato" data-origem="contato">Falar com a equipe</a>
 </div>
@@ -218,7 +227,7 @@
 <div class="barra"><h2 id="ampliada-titulo"></h2><button class="bt claro" id="ampliada-fechar" type="button">Fechar</button></div>
 <div class="janela" id="janela" tabindex="0" role="group" aria-label="Imagem ampliada. Use as setas para mover quando houver zoom."><img alt="" id="ampliada-img" draggable="false"></div>
 <div class="barra"><button class="bt claro" id="ampliada-antes" type="button">Anterior</button><button class="bt ouro" id="ampliada-zoom" type="button">Aproximar</button><button class="bt claro" id="ampliada-depois" type="button">Próxima</button></div>
-<small>Imagem ilustrativa.</small>
+<small id="ampliada-nota">Imagem ilustrativa.</small>
 </dialog>
 </body>
 </html>

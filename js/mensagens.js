@@ -1,6 +1,6 @@
 /* Transforma as escolhas do visitante na mensagem do WhatsApp. Só entra o que a pessoa escolheu. */
 export const opcoes = {
-  tamanho: ['casal', 'queen'],
+  tamanho: ['solteiro', 'casal', 'queen', 'king'],
   firmeza: ['macio', 'firme'],
   interesse: ['imas', 'massageador', 'ambos'],
   conjunto: ['colchao', 'base', 'completo'],
@@ -34,7 +34,7 @@ export function criarMensagem(intencao, escolhas = {}, produto = null) {
 
   switch (intencao) {
     case 'visita':
-      return junta([`Olá! Quero experimentar ${nome ? `o colchão ${nome}` : colchao(e)}.`, ...extras, 'Podem confirmar o endereço e os horários para visita?']);
+      return junta([`Olá! Quero experimentar ${nome ? `o colchão ${nome}` : colchao(e)}.`, ...extras, nome ? 'Ele está exposto na loja?' : 'Quais modelos estão expostos na loja?']);
     case 'tecnologia':
       return 'Olá! Vi a demonstração dos ímãs. Quais modelos têm essa tecnologia?';
     case 'entrega':
@@ -42,16 +42,16 @@ export function criarMensagem(intencao, escolhas = {}, produto = null) {
         ? `Olá! Quero saber o prazo e o custo de entrega ${nome ? `do ${nome}` : `de um colchão ${e.tamanho}`} para a minha região.`
         : 'Olá! Quero saber o prazo e o custo de entrega para a minha região.';
     case 'condicoes':
-      return 'Olá! Quais são as formas de pagamento e a garantia dos colchões?';
+      return 'Olá! Qual é o desconto à vista e a garantia dos colchões?';
     case 'disponibilidade':
-      return `Olá! ${nome ? `O ${nome} está disponível` : e.tamanho ? `Quais colchões ${e.tamanho} vocês têm disponíveis` : 'Quais colchões vocês têm disponíveis'}?`;
+      return `Olá! ${nome ? `O ${nome} está disponível` : e.tamanho ? `Quais colchões no tamanho ${e.tamanho} vocês têm disponíveis` : 'Quais colchões vocês têm disponíveis'}?`;
     case 'contato':
       return 'Olá, Barão! Vim pelo site e quero falar com a equipe.';
   }
 
   const pedido = {
     fotos: 'Podem me mandar fotos e valores?',
-    visita: 'Quero ver na loja. Podem confirmar o endereço e os horários para visita?',
+    visita: 'Quero ver na loja. Quais modelos estão expostos?',
   }[e.atendimento];
 
   if (nome) return junta([`Olá! Quero saber o valor do ${nome}${e.tamanho ? ` no tamanho ${e.tamanho}` : ''}.`, pedido || 'Ele está disponível?']);

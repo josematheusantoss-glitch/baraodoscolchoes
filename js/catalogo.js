@@ -45,7 +45,7 @@ export function textoPreco(p, tamanho = '', hoje = new Date()) {
 export const textoEstoque = (p, tamanho = '') => ({
   disponivel: 'Disponível', esgotado: 'Esgotado. Consulte a reposição', desconhecido: 'Consultar disponibilidade',
 })[estoque(p, tamanho)];
-export const textoPrazo = p => preenchido(p.prazo) ? p.prazo : 'Consultar entrega para minha região';
+export const textoPrazo = p => preenchido(p.prazo) ? p.prazo : 'Consultar prazo de entrega';
 
 const nomesTec = { imas: 'ímãs', massageador: 'massageador' };
 const exigidas = i => i === 'ambos' ? ['imas', 'massageador'] : i ? [i] : [];

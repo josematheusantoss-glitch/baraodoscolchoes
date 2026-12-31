@@ -106,17 +106,28 @@ fieldset input:focus-visible+span{outline:3px solid #8a5a10;outline-offset:3px}
 .resumo p{width:100%;font-size:16px}
 output{width:100%;background:#fff;padding:18px 22px;border-radius:20px 20px 4px 20px;font-size:19px}
 
-.modelos{padding-top:0}.modelos h2{padding-top:clamp(48px,5vw,90px);border-top:1px solid #21190f33}
+.modelos{padding-top:0;padding-bottom:0}.modelos h2{padding-top:clamp(48px,5vw,90px);border-top:1px solid #21190f33}
 #catalogo{margin-top:26px}
-.consultas,.produtos{list-style:none;margin:30px 0 0;padding:0}
-.consultas li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 30px;padding:14px 0;border-top:1px solid #21190f33;font-size:19px}
-.produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:40px 4vw}
-.produtos li{border-top:2px solid #21190f;padding-top:20px}.produtos img{width:100%;height:auto;margin-bottom:12px}
-.produtos small{color:#5c4d39}.produtos .bt{margin-top:18px;white-space:normal;text-align:center}
-h3{margin:0 0 8px;font:400 clamp(24px,2.1vw,34px)/1.15 var(--serifa);letter-spacing:-.02em}
-.produtos .valor{color:#21190f;font-weight:600;margin-top:10px}
-.marcar{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:8px}.marcar input{width:22px;height:22px;accent-color:#21190f}
-.comparacao{margin-top:34px;overflow-x:auto}
+h3{margin:0;font:400 clamp(42px,6.6vw,112px)/.98 var(--serifa);letter-spacing:-.04em;text-wrap:balance}
+.roteiro ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 40px}
+.roteiro li{max-width:30ch}.roteiro a{display:inline-block;padding:9px 0;font:400 clamp(22px,1.9vw,30px)/1.2 var(--serifa);text-decoration-thickness:1px;text-underline-offset:6px}
+.roteiro span{display:block;color:#4a3d2c;font-size:16px}
+.palco{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;align-items:end;margin:0 calc(-1*var(--lado));background:#080706;color:#fff}
+.roteiro+.palco{margin-top:48px}
+.cena{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.palco:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080706eb,#080706b0 38%,transparent 72%),linear-gradient(transparent 60%,#080706b0)}
+.palco>div{padding:90px var(--lado) clamp(40px,5vw,76px);max-width:calc(660px + var(--lado))}
+.palco p{color:#f1eadf;margin-top:16px}.palco small{color:#d2c8b9;margin-top:14px}
+.palco .acoes{margin-top:26px}.palco :focus-visible{outline-color:#fff}
+.tec{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px;color:var(--ouro);font-weight:600}
+.tamanhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tamanhos button{min-height:46px;padding:8px 20px;border:1px solid #fff9;border-radius:24px;background:#0807068c;color:#fff;font:600 17px "Funnel Sans",system-ui,sans-serif;cursor:pointer}
+.tamanhos button:hover{border-color:#fff;background:#080706}.tamanhos [aria-pressed=true]{background:#fff;color:#15120e;border-color:#fff}
+.palco .valor{font:400 clamp(30px,3vw,48px)/1.1 var(--serifa);letter-spacing:-.02em;color:#fff;margin-top:24px;font-variant-numeric:lining-nums}
+.palco .estado{margin-top:8px;font-size:17px}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.cena{animation:entrar linear both;animation-timeline:view()}@keyframes entrar{from{transform:scale(1.28)}55%,to{transform:scale(1)}}}}
+.marcar{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:8px}.marcar input{width:22px;height:22px;accent-color:var(--ouro)}
+.comparacao{padding:40px 0;overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:440px}caption{text-align:left;padding-bottom:10px;color:#4a3d2c}
 th,td{text-align:left;padding:12px 16px 12px 0;border-top:1px solid #21190f33}
 
@@ -132,14 +143,14 @@ th,td{text-align:left;padding:12px 16px 12px 0;border-top:1px solid #21190f33}
 .fotos button{border:0;border-bottom:2px solid transparent;background:none;color:#4d3711;font:600 17px "Funnel Sans",system-ui,sans-serif;padding:10px 0;min-height:46px;cursor:pointer}
 .fotos button:hover{border-color:#20150466}.fotos [aria-pressed=true]{color:#201504;border-color:#201504}
 .loja :focus-visible{outline-color:#201504}
-.loja .fotos{max-width:none}
+.loja address{font:400 clamp(21px,1.7vw,27px)/1.35 var(--serifa);letter-spacing:-.01em;color:#201504}.loja .horario{margin:14px 0 26px}.loja p:first-of-type{margin:24px 0 18px}.loja .texto{color:#201504}
 .loja>div:last-child{padding:clamp(48px,5vw,90px) var(--lado);align-self:center}
 .loja h2{color:#201504}.loja em{color:inherit}.loja p{color:#3d2a0c;margin:24px 0 30px}
 
 .convite{position:relative;min-height:88svh;display:grid;align-items:center;overflow:hidden;background:#000}
 .convite>img{position:absolute;right:0;top:50%;width:86%;height:auto;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 14% 86%,transparent)}
 .convite>div{position:relative;padding:40px var(--lado)}
-.convite h2{font-size:clamp(42px,5.4vw,92px);max-width:5.4em}.convite p{margin:22px 0 0;max-width:26ch}.convite .acoes{margin-top:28px}
+.convite h2{font-size:clamp(42px,5.4vw,92px);max-width:5.4em}.convite p{margin:22px 0 0;max-width:26ch}.convite .acoes{margin-top:28px}.convite .lider{font-size:clamp(18px,1.5vw,23px)}.lider strong{display:block;font:italic 400 clamp(28px,2.7vw,44px)/1.15 var(--serifa);letter-spacing:-.03em;color:var(--ouro)}
 
 footer{background:#000;border-top:1px solid #fff2;padding:32px var(--lado);display:flex;flex-wrap:wrap;align-items:center;gap:12px 40px}
 footer img{width:120px}footer a{text-underline-offset:4px;padding:10px 0}footer a:hover{color:var(--ouro)}footer small{margin-left:auto}
@@ -190,4 +201,5 @@ footer{flex-direction:column;align-items:flex-start}footer small{margin:8px 0 0}
 @media(max-height:560px){.atalho{left:auto;min-height:46px;padding:8px 20px}.abertura:before{background:linear-gradient(#0d0704e8,#0d070490 40%,#0d0704b0 60%,#0d0704f0)}
 .abertura{min-height:max(100svh,330px)}.topo{padding-top:12px;padding-bottom:6px}h1{font-size:clamp(34px,6.4vw,64px)}.pe{padding-bottom:14px}
 .fixo{grid-template-columns:1fr 1fr}.visual svg,.visual>img{max-height:64svh}.lupa img{height:110px}}
+@media(max-width:900px) and (orientation:portrait){.palco:after{background:linear-gradient(transparent 14%,#080706d9 36%,#080706 50%)}.palco .cena{height:51%}.palco>div{padding-top:38svh;padding-bottom:96px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

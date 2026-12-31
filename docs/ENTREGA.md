@@ -25,7 +25,7 @@ Testes de tela: no console da prévia, `(await import('/testes/navegador.js')).e
 |---|---|
 | Testes de regras | 12 de 12 |
 | Testes de tela em 320, 720×450, 740×360, 768 e 1440 px | 19 de 19 em cada um |
-| Modo comercial com cliques interceptados, 390 px | Links corretos nas nove combinações |
+| Modo comercial com cliques interceptados, 390 px | Links corretos nas combinações de tamanho e firmeza |
 | Sem JavaScript | Textos e número visíveis |
 | Transferência inicial em 390 px, densidade 2 | cerca de 310 KB (meta: 700 KB) |
 | Deslocamento de layout na abertura | 0 |
@@ -44,10 +44,9 @@ Testes de tela: no console da prévia, `(await import('/testes/navegador.js')).e
 
 | Responsável | Item |
 |---|---|
-| Barão | Endereço, horário, tamanhos vendidos e fonte do número de clientes |
-| Barão | Autorização de imagem de quem aparece nas fotos, inclusive ao fundo da fachada |
+| Barão | Guardar a comprovação de "líder do segmento em Alagoas" e as autorizações de imagem |
 | Produtos | Nome, ficha técnica e foto de cada modelo |
-| Comercial | Preços, validade, estoque, prazo, pagamento e garantia |
+| Comercial | Preços, validade, estoque, prazo por modelo, desconto à vista e garantia |
 | Digital | Domínio e autorização para publicar |
 
 ## Publicar, depois de aprovado

@@ -11,13 +11,6 @@ export const config = {
     rotas: {},
   },
 
-  loja: {
-    cidade: 'Maceió, AL',
-    endereco: null, // null = não aparece no site
-    horario: null,
-    clientes: null, // ex.: 'Mais de 12 mil clientes'. Preencha só com fonte confirmada.
-  },
-
   recursos: {
     sensor: true, // demonstração do campo magnético
     massagem: true, // simulação visual, sem ligação com produto

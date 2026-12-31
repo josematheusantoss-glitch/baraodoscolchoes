@@ -17,7 +17,7 @@ export async function executar() {
   ok('começa sem escolha', $('[name=tamanho]:checked').value === '' && $('[name=firmeza]:checked').value === '');
   const vistas = new Set();
   let coincide = true;
-  for (const t of ['', 'casal', 'queen']) for (const f of ['', 'macio', 'firme']) {
+  for (const t of ['', 'solteiro', 'casal', 'queen', 'king']) for (const f of ['', 'macio', 'firme']) {
     marcar('tamanho', t); marcar('firmeza', f);
     const texto = $('#previa').textContent;
     vistas.add(texto);
@@ -25,7 +25,7 @@ export async function executar() {
     if (real) coincide &&= lerLink(a.href) === texto;
     else { a.click(); coincide &&= $('#conversa-texto').textContent === texto && $('#conversa').open; $('#conversa').close(); }
   }
-  ok('nove combinações diferentes', vistas.size === 9);
+  ok('quinze combinações diferentes', vistas.size === 15);
   ok('prévia igual ao texto do link', coincide);
 
   marcar('tamanho', 'queen'); marcar('firmeza', 'firme');

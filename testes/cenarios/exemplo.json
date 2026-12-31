@@ -1,0 +1,100 @@
+{
+ "produtos": [
+  {
+   "id": "exemplo-um",
+   "nome": "Exemplo Um",
+   "frase": "Aqui entra a frase do modelo.",
+   "publicado": true,
+   "firmeza": "firme",
+   "altura": "30 cm",
+   "tecnologias": {
+    "imas": true,
+    "massageador": true
+   },
+   "fotos": [
+    {
+     "src": "quarto.webp",
+     "alt": "Quarto",
+     "titulo": "Quarto",
+     "ilustrativa": true
+    },
+    {
+     "src": "tampo.webp",
+     "alt": "Tecido",
+     "titulo": "Tecido",
+     "ilustrativa": true
+    }
+   ],
+   "variantes": [
+    {
+     "tamanho": "solteiro",
+     "preco": 1111,
+     "precoValidoAte": "2999-12-31",
+     "estoque": "disponivel"
+    },
+    {
+     "tamanho": "casal",
+     "preco": 2222,
+     "precoValidoAte": "2999-12-31",
+     "estoque": "disponivel"
+    },
+    {
+     "tamanho": "queen",
+     "preco": 3333,
+     "precoValidoAte": "2999-12-31",
+     "estoque": "disponivel"
+    },
+    {
+     "tamanho": "king",
+     "preco": 4444,
+     "precoValidoAte": "2999-12-31",
+     "estoque": "disponivel"
+    }
+   ]
+  },
+  {
+   "id": "exemplo-dois",
+   "nome": "Exemplo Dois",
+   "frase": "Aqui entra a frase do modelo.",
+   "publicado": true,
+   "firmeza": "macio",
+   "altura": "28 cm",
+   "tecnologias": {
+    "imas": true,
+    "massageador": false
+   },
+   "fotos": [
+    {
+     "src": "inicio.webp",
+     "alt": "Estúdio",
+     "titulo": "Estúdio",
+     "ilustrativa": true
+    }
+   ],
+   "variantes": [
+    {
+     "tamanho": "casal",
+     "preco": null,
+     "estoque": null
+    },
+    {
+     "tamanho": "queen",
+     "preco": null,
+     "estoque": null
+    }
+   ]
+  },
+  {
+   "id": "exemplo-tres",
+   "nome": "Exemplo Três",
+   "publicado": true,
+   "variantes": [
+    {
+     "tamanho": "king",
+     "preco": null,
+     "estoque": "esgotado"
+    }
+   ]
+  }
+ ]
+}

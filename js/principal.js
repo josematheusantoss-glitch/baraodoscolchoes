@@ -23,13 +23,14 @@ const selecao = criarSelecao(memoria);
 /* Um recurso opcional com defeito não pode derrubar o contato. */
 const tentar = f => { try { return f(); } catch (e) { console.error(e); } };
 
+const ampliar = tentar(iniciarAmpliacao);
 let catalogo = { estado: 'vazio', produtos: [] };
 const contato = iniciarContato({ config, selecao, registrar, produtoPorId: id => catalogo.produtos.find(p => p.id === id) || null });
 iniciarGuia({ selecao, registrar });
 const atalho = tentar(iniciarAtalho);
 
 const redesenhar = () => mostrarCatalogo($('catalogo'), catalogo, selecao.ler(), {
-  registrar, aoMudar: () => { contato.atualizar($('catalogo')); atalho?.observar(); },
+  registrar, ampliar, escolher: t => selecao.mudar('tamanho', t), aoMudar: () => { contato.atualizar($('catalogo')); atalho?.observar(); },
 });
 carregarCatalogo().then(c => { catalogo = c; selecao.ouvir(redesenhar); });
 
@@ -39,13 +40,9 @@ tentar(() => {
   const [a, b] = config.titulos[campanha.titulo || config.titulo];
   $('titulo').replaceChildren(a, Object.assign(document.createElement('em'), { textContent: b }));
   if (campanha.destaque) { $('destaque').textContent = campanha.destaque.texto; $('destaque').href = campanha.destaque.ancora; }
-  const onde = [config.loja.endereco, config.loja.horario].filter(Boolean).join('. ');
-  if (onde) { $('endereco').textContent = onde; $('endereco').hidden = false; }
-  if (config.loja.clientes) { $('clientes').textContent = config.loja.clientes; $('clientes').hidden = false; }
 });
 
 tentar(() => iniciarCamadas({ registrar }));
-tentar(iniciarAmpliacao);
 
 /* Demonstrações opcionais: só começam quando a pessoa abre */
 for (const [id, ativo, iniciar] of [['demo-sensor', config.recursos.sensor, iniciarSensor], ['demo-massagem', config.recursos.massagem, iniciarMassagem]]) {
