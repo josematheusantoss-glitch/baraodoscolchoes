@@ -35,10 +35,12 @@ O exemplo abaixo mostra o formato, não um produto real.
     "tecnologias": { "imas": null, "massageador": null },
     "conjunto": ["colchao", "base", "completo"],
     "garantia": null,
+    "ficha": [{ "nome": "Densidade", "valor": "conforme o fabricante" }],
     "prazo": null,
     "fotos": [{ "src": "img/arquivo.webp", "titulo": "Vista geral", "alt": "Descrição", "largura": 1600, "altura": 1067, "ilustrativa": false }],
     "variantes": [
-      { "tamanho": "casal", "preco": null, "precoValidoAte": "AAAA-MM-DD", "estoque": null }
+      { "tamanho": "casal", "preco": null, "precoAVista": null, "parcelas": { "vezes": null, "valor": null, "semJuros": null },
+        "precoValidoAte": "AAAA-MM-DD", "estoque": null }
     ]
   }]
 }
@@ -48,8 +50,8 @@ O exemplo abaixo mostra o formato, não um produto real.
 - `tecnologias`: `true`, `false` ou `null`. `null` nunca conta como "tem".
 - `estoque`: `"disponivel"`, `"esgotado"` ou `null`.
 - `preco`: número sem R$. Depois de `precoValidoAte`, volta a "Consultar valor".
-- A garantia só aparece na comparação, quando todos os modelos comparados a informam.
-- Parcelamento e ficha técnica ainda não têm lugar na página: aguardam as condições da loja.
+- `precoAVista` e `parcelas` aparecem só com o tamanho escolhido e o preço dentro da validade. "Sem juros" só aparece com `semJuros: true`.
+- `ficha` e `garantia` abrem em "Ficha técnica". Na comparação, a garantia só aparece se todos os modelos a informam.
 - Este arquivo é público. Fonte e responsável por cada dado ficam em controle interno.
 
 ## Links de campanha

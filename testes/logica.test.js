@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { criarMensagem, criarLink, lerLink, destino, intencoes } from '../js/mensagens.js';
 import { criarSelecao } from '../js/selecao.js';
-import { lerCatalogo, carregarCatalogo, recomendar, comparar, estoque, textoPreco, textoEstoque, textoPrazo } from '../js/catalogo.js';
+import { lerCatalogo, carregarCatalogo, recomendar, comparar, estoque, textoPreco, textoEstoque, textoPrazo, textoCondicoes, ficha } from '../js/catalogo.js';
 import { criarEventos } from '../js/eventos.js';
 import { lerCampanha } from '../js/campanha.js';
 import { config } from '../js/config.js';
@@ -136,4 +136,30 @@ test('horário da loja no fuso de Maceió', async () => {
   assert.equal(em('2026-12-31T10:00'), 'Aberta até 18h');
   assert.equal(em('2026-10-10T15:00'), 'Confirme o horário de segunda'); // 12/10 é feriado
   assert.equal(situacao({}, new Date('2027-01-04T12:00:00-03:00')), null);
+});
+
+test('parcelas, valor à vista e ficha só com dado válido', () => {
+  const v = { tamanho: 'casal', preco: 1000, precoAVista: 900, parcelas: { vezes: 10, valor: 100, semJuros: true }, precoValidoAte: '2027-01-31' };
+  const p = { nome: 'Teste', variantes: [v], ficha: [{ nome: 'A', valor: '1' }, { nome: 'B', valor: null }], garantia: null };
+  const dia = new Date('2027-01-10');
+  assert.equal(textoCondicoes(p, 'casal', dia).replace(/\s/g, ' '), 'R$ 900,00 à vista ou 10x de R$ 100,00 sem juros');
+  assert.equal(textoCondicoes(p, '', dia), '');
+  assert.equal(textoCondicoes(p, 'casal', new Date('2027-02-10')), '');
+  const q = { variantes: [{ ...v, precoAVista: null, parcelas: { vezes: 10, valor: 110 } }] };
+  assert.doesNotMatch(textoCondicoes(q, 'casal', dia), /sem juros|à vista/);
+  assert.equal(textoCondicoes({ variantes: [{ tamanho: 'casal', preco: 1000 }] }, 'casal', dia), '');
+  assert.deepEqual(ficha(p).map(l => l.nome), ['A']);
+  assert.deepEqual(ficha({}), []);
+});
+
+test('guia do sono: conta certa e isolada do atendimento', async () => {
+  const { anosDormidos, anos, numero, descreverVista } = await import('../js/sono.js');
+  assert.equal(anosDormidos(30, 8), 10);
+  assert.equal(anosDormidos(40, 6), 10);
+  assert.equal(anos(anosDormidos(1, 2)), '0,1 anos');
+  assert.equal(anos(1), '1 ano');
+  assert.equal(numero(7.5), '7,5');
+  assert.deepEqual([0, 100, 30].map(descreverVista), ['Após descanso', 'Pouco sono', '30% pouco sono e 70% após descanso']);
+  const codigo = readFileSync(new URL('../js/sono.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(codigo, /^import|fetch\(|Storage|sendBeacon|baraoEventos|location|history/m);
 });

@@ -11,6 +11,7 @@ import { iniciarCabecalho } from './cabecalho.js';
 import { iniciarAmpliacao } from './ampliacao.js';
 import { iniciarSensor } from './sensor.js';
 import { iniciarMassagem } from './massagem.js';
+import { iniciarSono } from './sono.js';
 
 const $ = id => document.getElementById(id);
 
@@ -45,6 +46,7 @@ tentar(() => {
 
 tentar(() => iniciarCabecalho({ horario: config.horario }));
 tentar(() => iniciarCamadas({ registrar }));
+tentar(iniciarSono); // de propósito sem medição nem seleção
 
 /* Demonstrações opcionais: só começam quando a pessoa abre */
 for (const [id, ativo, iniciar] of [['demo-sensor', config.recursos.sensor, iniciarSensor], ['demo-massagem', config.recursos.massagem, iniciarMassagem]]) {

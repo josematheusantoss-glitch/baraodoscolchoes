@@ -17,19 +17,23 @@ Testes de tela: no console da prévia, `(await import('/testes/navegador.js')).e
 - Área de modelos com estados vazio, incompleto, esgotado e com falha; recomendação e comparação prontas.
 - Camadas com ampliação e atalho para pular. Em tela baixa ou movimento reduzido viram abas.
 - Sensor do campo magnético e simulação da vibromassagem, opcionais.
+- Guia do sono: retratos comparáveis, temas pele, corpo e mente, calculadora e perguntas com fontes. Isolado do atendimento e da medição.
+- Convite para comparar o toque, em seção comercial separada.
+- Lugar no catálogo para parcelas, valor à vista e ficha técnica.
 - Dúvidas de compra, seções claras, menu no celular e imagens mais leves.
 
 ## Resultados (prévia local, navegador embutido, 31/12/2026)
 
 | Verificação | Resultado |
 |---|---|
-| Testes de regras | 12 de 12 |
-| Testes de tela em 320, 720×450, 740×360, 768 e 1440 px | 19 de 19 em cada um |
+| Testes de regras | 15 de 15 |
+| Testes de tela em 320, 390, 740×360, 768, 920 e 1440 px | 24 de 24 em cada um |
+| Retratos | Botões, setas do teclado e mouse conferidos. Toque só simulado |
 | Modo comercial com cliques interceptados, 390 px | Links corretos nas combinações de tamanho e firmeza |
 | Sem JavaScript | Textos e número visíveis |
-| Transferência inicial em 390 px, densidade 2 | cerca de 310 KB (meta: 700 KB) |
+| Transferência inicial em 390 px, densidade 2 | cerca de 310 KB, medida antes do guia do sono (meta: 700 KB) |
 | Deslocamento de layout na abertura | 0 |
-| Maior elemento visível (LCP) | cerca de 2,4 s na prévia local (meta: 2,5 s) |
+| Maior elemento visível (LCP) | cerca de 2,4 s na prévia local, medido antes do guia do sono (meta: 2,5 s) |
 
 720×450 equivale à área útil de 1440×900 com zoom de 200%. Rede lenta não foi simulada, então o LCP pode passar da meta em um celular real.
 

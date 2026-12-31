@@ -55,6 +55,23 @@ export async function executar() {
   ok('um clique, um evento de cada tipo', novos === (real ? 'request_visit,click_whatsapp' : 'request_visit'));
   ok('eventos sem texto livre', !/Olá|colchão/.test(JSON.stringify(window.baraoEventos)));
 
+  /* Guia do sono: nada do que se ajusta aqui chega às mensagens, à medição, à memória ou ao endereço. */
+  const retrato = () => JSON.stringify([window.baraoEventos.length, $('#previa').textContent, { ...sessionStorage }, { ...localStorage }, location.href, $$('[data-acao]').map(a => a.href)]);
+  const antesSono = retrato(), corte = () => $('.retratos').style.getPropertyValue('--corte');
+  const mover = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event('input', { bubbles: true })); };
+  const cortes = [100, 0, 50].map(v => { $(`[data-vista="${v}"]`).click(); return corte(); });
+  ok('retratos nas duas pontas e no meio', cortes.join() === '100%,0%,50%' || cortes);
+  const alto = $('.temas').offsetHeight, lugar = $('.retratos').offsetTop;
+  const temas = ['corpo', 'mente', 'pele'].every(t => { $(`[data-tema=${t}]`).click(); return $$('.temas article').filter(a => getComputedStyle(a).visibility === 'visible').map(a => a.id).join() === `tema-${t}` && $('.temas').offsetHeight === alto && $('.retratos').offsetTop === lugar; });
+  ok('temas trocam sem mover a página', temas);
+  mover('#sono-idade', 40); mover('#sono-horas', 6);
+  ok('calculadora: 40 anos e 6 h', $('#sono-total').textContent === '10 anos' && $('#sono-parte').textContent === '25% do tempo');
+  mover('#sono-idade', 100); mover('#sono-horas', 14); const cem = $$('.anos i').length === 100 && $('#sono-total').textContent;
+  mover('#sono-idade', 30); mover('#sono-horas', 8);
+  ok('calculadora: extremos e 30 anos com 8 h', cem === '58,3 anos' && $('#sono-total').textContent === '10 anos' || cem);
+  $$('.perguntas summary').forEach(s => { s.click(); s.click(); });
+  ok('guia do sono não alimenta venda nem medição', retrato() === antesSono);
+
   $$('img').forEach(i => { i.loading = 'eager'; }); await espera(900);
   ok('imagens carregam', $$('img').filter(i => i.src && !i.naturalWidth).map(i => i.src).join() || true);
   ok('imagens têm texto alternativo', $$('img').every(i => i.hasAttribute('alt')));

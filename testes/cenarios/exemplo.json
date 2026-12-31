@@ -30,27 +30,62 @@
      "tamanho": "solteiro",
      "preco": 1111,
      "precoValidoAte": "2999-12-31",
-     "estoque": "disponivel"
+     "estoque": "disponivel",
+     "precoAVista": 1000,
+     "parcelas": {
+      "vezes": 10,
+      "valor": 111.1,
+      "semJuros": true
+     }
     },
     {
      "tamanho": "casal",
      "preco": 2222,
      "precoValidoAte": "2999-12-31",
-     "estoque": "disponivel"
+     "estoque": "disponivel",
+     "precoAVista": 2111,
+     "parcelas": {
+      "vezes": 10,
+      "valor": 222.2,
+      "semJuros": true
+     }
     },
     {
      "tamanho": "queen",
      "preco": 3333,
      "precoValidoAte": "2999-12-31",
-     "estoque": "disponivel"
+     "estoque": "disponivel",
+     "precoAVista": 3222,
+     "parcelas": {
+      "vezes": 10,
+      "valor": 333.3,
+      "semJuros": true
+     }
     },
     {
      "tamanho": "king",
      "preco": 4444,
      "precoValidoAte": "2999-12-31",
-     "estoque": "disponivel"
+     "estoque": "disponivel",
+     "precoAVista": 4333,
+     "parcelas": {
+      "vezes": 10,
+      "valor": 444.4,
+      "semJuros": true
+     }
     }
-   ]
+   ],
+   "ficha": [
+    {
+     "nome": "Campo de exemplo",
+     "valor": "Valor de exemplo"
+    },
+    {
+     "nome": "Sem valor",
+     "valor": null
+    }
+   ],
+   "garantia": "TESTE"
   },
   {
    "id": "exemplo-dois",

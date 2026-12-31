@@ -1,6 +1,6 @@
 /* Um espaço em tela cheia para cada colchão publicado em dados/catalogo.json.
    Todo texto vindo dos dados entra como texto, nunca como HTML. */
-import { recomendar, comparar, textoPreco, textoEstoque, textoPrazo, estoque } from './catalogo.js';
+import { recomendar, comparar, textoPreco, textoEstoque, textoPrazo, textoCondicoes, ficha, estoque } from './catalogo.js';
 
 const el = (tag, props = {}, ...filhos) => {
   const n = Object.assign(document.createElement(tag), props);
@@ -54,6 +54,7 @@ function palco(p, escolhas, { ampliar, escolher, podeComparar, comparou }) {
   const caixa = podeComparar ? el('input', { type: 'checkbox', checked: marcados.has(p.id) }) : null;
   caixa?.addEventListener('change', () => { caixa.checked ? marcados.add(p.id) : marcados.delete(p.id); comparou(); });
 
+  const linhas = ficha(p), condicoes = textoCondicoes(p, tamanho);
   const n = el('article', { className: 'palco', id: `modelo-${p.id}` },
     capa ? el('img', { className: 'cena', src: capa.src, alt: capa.alt || p.nome, loading: 'lazy', width: capa.largura || 1536, height: capa.altura || 1024 }) : textura(),
     el('div', {},
@@ -62,10 +63,13 @@ function palco(p, escolhas, { ampliar, escolher, podeComparar, comparou }) {
       tec.length ? el('ul', { className: 'tec' }, ...tec.map(t => el('li', { textContent: t }))) : null,
       tamanhos,
       el('p', { className: 'valor', textContent: textoPreco(p, tamanho) }),
+      condicoes ? el('p', { className: 'condicoes', textContent: condicoes }) : null,
       el('p', { className: 'estado', textContent: `${textoEstoque(p, tamanho)}. ${textoPrazo(p)}.` }),
       el('div', { className: 'acoes' },
         acao(acabou ? 'Consultar reposição' : 'Quero este colchão', acabou ? 'disponibilidade' : 'preco', 'bt ouro', p.id),
         acao('Ver na loja', 'visita', 'texto', p.id), verDePerto),
+      linhas.length ? el('details', { className: 'ficha' }, el('summary', { textContent: 'Ficha técnica' }),
+        el('ul', {}, ...linhas.map(l => el('li', {}, el('span', { textContent: l.nome }), el('b', { textContent: l.valor }))))) : null,
       caixa ? el('label', { className: 'marcar' }, caixa, el('span', { textContent: 'Comparar com outro' })) : null,
       !capa || capa.ilustrativa ? el('small', { textContent: 'Imagem ilustrativa' }) : null));
   n.dataset.produto = p.id;

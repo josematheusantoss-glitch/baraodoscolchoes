@@ -29,7 +29,7 @@
 <a class="pular" href="#escolha">Pular para a escolha</a>
 <header class="topo">
 <a class="marca" href="#inicio"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões, início"></a>
-<nav aria-label="Principal"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a></nav>
+<nav aria-label="Principal"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#sono">Guia do sono</a><a href="#duvidas">Dúvidas</a></nav>
 <div class="lado so-js">
 <a class="situacao" href="#loja" data-situacao hidden></a>
 <a class="bt ouro" href="#contato" data-acao="preco" data-origem="topo">Pedir valores</a>
@@ -38,7 +38,7 @@
 </header>
 <dialog id="menu" aria-label="Menu">
 <div class="menu-topo"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões"><button class="fechar-menu" type="button">Fechar</button></div>
-<nav aria-label="Menu"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<nav aria-label="Menu"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#sono">Guia do sono</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
 <div class="menu-pe"><p class="situacao" data-situacao hidden></p>
 <p>Av. Gov. Lamenha Filho, 1845<br>Feitosa, Maceió</p>
 <a class="bt ouro" href="#contato" data-acao="preco" data-origem="topo">Pedir valores no WhatsApp</a></div>
@@ -198,23 +198,53 @@
 </section>
 
 <section class="sono" id="sono">
-<div class="sono-topo">
+<div class="sono-rosto">
+<div class="sono-titulo">
 <p class="guia-sono">Guia do sono</p>
-<h2>Como você quer se sentir <em>amanhã?</em></h2>
-<p>Acordar com disposição, acompanhar uma conversa sem perder o fio e ter paciência para lidar com um imprevisto. Uma boa noite de sono pode ajudar em cada um desses momentos.</p>
-<p class="fonte"><a href="https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects" target="_blank" rel="noopener">Como o sono afeta o dia a dia, NHLBI (em inglês)</a></p>
+<h2>Como foi a sua <em>noite?</em></h2>
+<p>Às vezes, o cansaço aparece no olhar. Em outras, você percebe quando precisa ler a mesma frase três vezes.</p>
 </div>
-<div class="sono-corpo">
+<figure>
+<div class="retratos">
+<img src="img/descanso-960.webp" srcset="img/descanso-640.webp 640w, img/descanso-960.webp 960w" sizes="(max-width:900px) 100vw, 46vw" width="960" height="1200" loading="lazy" draggable="false" alt="Ilustração de uma mulher descansada, com o olhar atento.">
+<img class="cansada" src="img/pouco-sono-960.webp" srcset="img/pouco-sono-640.webp 640w, img/pouco-sono-960.webp 960w" sizes="(max-width:900px) 100vw, 46vw" width="960" height="1200" loading="lazy" draggable="false" alt="Ilustração da mesma mulher cansada, com pálpebras mais baixas e leves olheiras.">
+<span class="divisa" aria-hidden="true"><b></b></span>
+<input class="so-js" id="divisor" type="range" min="0" max="100" value="50" autocomplete="off" aria-label="Divisão entre o retrato com pouco sono e o retrato após descanso" aria-describedby="retratos-aviso">
+</div>
+<div class="vistas so-js" role="group" aria-label="Vista dos retratos"><button type="button" data-vista="100">Pouco sono</button><button type="button" data-vista="50">Comparar</button><button type="button" data-vista="0">Após descanso</button></div>
+<figcaption id="retratos-aviso">Retratos ilustrativos gerados por IA. A aparência varia e não permite avaliar a qualidade do sono.</figcaption>
+</figure>
+<div class="sono-temas">
+<div class="troca so-js" role="group" aria-label="Tema"><button type="button" data-tema="pele">Pele e olhar</button><button type="button" data-tema="corpo">Corpo</button><button type="button" data-tema="mente">Mente</button></div>
+<div class="temas" aria-live="polite">
+<article id="tema-pele"><h3>O que o espelho mostra?</h3><h4>Com pouco sono</h4><p>As pálpebras podem parecer mais pesadas e as olheiras, mais marcadas. Em um estudo com 24 mulheres, a pele perdeu mais água e ficou menos hidratada após duas noites com apenas três horas de sono cada.</p><h4>Após descansar</h4><p>O olhar pode parecer mais desperto. Algumas pessoas têm olheiras mesmo quando dormem bem. Os estudos sobre sinais visíveis de cansaço encontraram resultados diferentes.</p><p class="fonte">Estudos em inglês: <a href="https://pubmed.ncbi.nlm.nih.gov/34971928/" target="_blank" rel="noopener">hidratação da pele</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/23997369/" target="_blank" rel="noopener">sinais no rosto</a> e <a href="https://pubmed.ncbi.nlm.nih.gov/31006920/" target="_blank" rel="noopener">estudo que não viu diferença</a></p></article>
+<article id="tema-corpo"><h3>Como está sua disposição?</h3><h4>Com pouco sono</h4><p>Pode bater sono durante uma reunião ou no meio de uma leitura. Você também pode demorar mais para reagir a um imprevisto, o que exige atenção especial ao dirigir.</p><h4>Após descansar</h4><p>Dormir o suficiente ajuda a manter o estado de alerta durante o dia. O sono também participa da recuperação dos tecidos e do funcionamento do sistema imunológico.</p><p class="fonte">NHLBI, em inglês: <a href="https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects" target="_blank" rel="noopener">reflexos e recuperação do corpo</a> e <a href="https://www.nhlbi.nih.gov/health/sleep/why-sleep-important" target="_blank" rel="noopener">sistema imunológico</a></p></article>
+<article id="tema-mente"><h3>Quanto esforço custa se concentrar?</h3><h4>Com pouco sono</h4><p>Seguir uma conversa, tomar decisões e controlar a irritação podem exigir mais esforço. O cansaço também pode fazer você cometer erros em tarefas familiares.</p><h4>Após descansar</h4><p>Durante o sono, o cérebro ajuda a consolidar o que você aprendeu. Dormir o suficiente favorece a atenção e a memória e pode ajudar a lidar com o estresse.</p><p class="fonte">Em inglês: <a href="https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects" target="_blank" rel="noopener">aprendizagem e emoções, NHLBI</a> e <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">benefícios do sono, CDC</a></p></article>
+</div>
+</div>
+</div>
+<div class="sono-vida">
+<div>
+<h3>Quanto da sua vida você passa <em>dormindo?</em></h3>
+<p>Imagine que sua média de sono fosse a mesma desde o nascimento. Ajuste os dois controles e veja a estimativa.</p>
+</div>
+<div class="conta">
+<p class="total"><output id="sono-total" for="sono-idade sono-horas">10 anos</output> <span id="sono-parte">33,3% do tempo</span></p>
+<div class="so-js"><p class="nota" aria-hidden="true">Cada ponto é um ano. Os dourados são de sono.</p><div class="anos" aria-hidden="true"></div>
+<label for="sono-idade">Idade de referência <b id="sono-idade-texto">30 anos</b></label><input type="range" id="sono-idade" min="1" max="100" value="30" autocomplete="off">
+<label for="sono-horas">Sono por noite <b id="sono-horas-texto">8 h</b></label><input type="range" id="sono-horas" min="2" max="14" step=".5" value="8" autocomplete="off"></div>
+<p class="nota sem-js">Exemplo para 30 anos de idade e 8 horas por noite.</p>
+<p class="nota">Estimativa simplificada: idade × horas por noite ÷ 24. Os valores ficam nesta página e não são salvos. A necessidade de sono muda com a idade.</p>
+</div>
+</div>
+<div class="sono-perguntas">
+<h3>Além das <em>horas</em></h3>
 <div class="perguntas">
-<details><summary>Dormi sete horas. Por que ainda acordo cansado?</summary><p>Para adultos de 18 a 60 anos, a recomendação geral é dormir pelo menos sete horas por noite. A duração é só uma pista. Acordar várias vezes durante a noite ou sentir muito sono ao longo do dia também merece atenção. Se isso acontece com frequência, converse com um profissional de saúde.</p><p class="fonte">Fonte: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC, duração e qualidade do sono (em inglês)</a></p></details>
-<details><summary>O que uma boa noite muda no meu dia?</summary><p>O sono ajuda o cérebro a guardar o que você aprendeu e a se preparar para o dia seguinte. Dormir o suficiente também pode facilitar a concentração, melhorar o humor e ajudar a lidar com o estresse.</p><p class="fonte">Fontes: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC</a> e <a href="https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects" target="_blank" rel="noopener">NHLBI</a> (em inglês)</p></details>
-<details><summary>Quem dorme melhor vive mais?</summary><p>Uma pesquisa com mais de 172 mil adultos nos Estados Unidos encontrou uma associação entre um conjunto de hábitos e características de sono saudável e maior expectativa de vida. Outros fatores também podem influenciar essa relação. A pesquisa não avaliou colchões.</p><p class="fonte">Fonte: <a href="https://pubmed.ncbi.nlm.nih.gov/37831896/" target="_blank" rel="noopener">estudo sobre sono e longevidade, PubMed (em inglês)</a></p></details>
+<details><summary>Sete horas são suficientes?</summary><p>Para adultos de 18 a 60 anos, a recomendação geral é de pelo menos sete horas por noite. Acordar repetidamente ou sentir cansaço mesmo depois de dormir o suficiente também merece atenção. Se isso acontece com frequência, procure um profissional de saúde.</p><p class="fonte">Fonte: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">orientações do CDC (em inglês)</a></p></details>
+<details><summary>É comum ter dificuldades para dormir?</summary><p>Na Pesquisa Nacional de Saúde de 2019, 35,1% das pessoas com 15 anos ou mais no Brasil relataram problemas de sono nas duas semanas anteriores.</p><p class="fonte">Fonte: <a href="https://doi.org/10.11606/s1518-8787.2022056004088" target="_blank" rel="noopener">Revista de Saúde Pública</a></p></details>
+<details><summary>O que se sabe sobre sono e longevidade?</summary><p>Um estudo com mais de 172 mil adultos nos Estados Unidos associou um conjunto de características de sono saudável a uma expectativa de vida maior. Os pesquisadores compararam grupos. O resultado não prevê quanto uma pessoa viverá. Nenhum colchão foi testado.</p><p class="fonte">Fonte: <a href="https://pubmed.ncbi.nlm.nih.gov/37831896/" target="_blank" rel="noopener">estudo sobre longevidade (em inglês)</a></p></details>
+<details><summary>O que posso experimentar hoje à noite?</summary><p>Experimente desligar as telas pelo menos 30 minutos antes de se deitar. Deixe o quarto silencioso, tranquilo e com temperatura agradável. Amanhã, observe como você se sente.</p><p class="fonte">Fonte: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">hábitos de sono segundo o CDC (em inglês)</a></p></details>
 </div>
-<aside aria-labelledby="hoje-a-noite">
-<h3 id="hoje-a-noite">Para testar hoje à noite</h3>
-<p>Experimente desligar as telas 30 minutos antes de deitar. Deixe o quarto silencioso, tranquilo e com uma temperatura agradável. Amanhã, ao acordar, repare em como você se sente.</p>
-<p class="fonte">Fonte: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC, hábitos para dormir melhor (em inglês)</a></p>
-</aside>
 </div>
 </section>
 
@@ -255,6 +285,7 @@
 <footer>
 <a href="#inicio"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões, voltar ao topo" loading="lazy"></a>
 <a href="https://www.instagram.com/baraodoscolchoesmagneticos/" target="_blank" rel="noopener">@baraodoscolchoesmagneticos</a>
+<a href="#sono">Guia do sono</a>
 <small>As imagens de colchões em estúdio e no quarto são ilustrativas. As fotos da loja são reais.</small>
 </footer>
 <a class="bt ouro atalho so-js" id="atalho" href="#contato" data-acao="preco" data-origem="atalho">Pedir valores no WhatsApp</a>

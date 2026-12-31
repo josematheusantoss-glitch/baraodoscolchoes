@@ -42,6 +42,17 @@ export function textoPreco(p, tamanho = '', hoje = new Date()) {
   const menor = Math.min(...lista.map(v => v.preco));
   return (!tamanho && variantes(p).length > 1 ? 'A partir de ' : '') + reais(menor);
 }
+/* Só aparecem junto de um preço válido, no tamanho escolhido. */
+export function textoCondicoes(p, tamanho, hoje = new Date()) {
+  const v = tamanho ? variante(p, tamanho) : null, q = v?.parcelas;
+  if (!v || textoPreco(p, tamanho, hoje) === 'Consultar valor') return '';
+  return [
+    typeof v.precoAVista === 'number' && v.precoAVista > 0 && v.precoAVista < v.preco && `${reais(v.precoAVista)} à vista`,
+    q?.vezes > 1 && q.valor > 0 && `${q.vezes}x de ${reais(q.valor)}${q.semJuros === true ? ' sem juros' : ''}`,
+  ].filter(Boolean).join(' ou ');
+}
+export const ficha = p => [...(Array.isArray(p.ficha) ? p.ficha : []), { nome: 'Garantia', valor: p.garantia }]
+  .filter(l => preenchido(l?.nome) && preenchido(l?.valor));
 export const textoEstoque = (p, tamanho = '') => ({
   disponivel: 'Disponível', esgotado: 'Esgotado. Consulte a reposição', desconhecido: 'Consultar disponibilidade',
 })[estoque(p, tamanho)];
