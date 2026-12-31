@@ -2,134 +2,117 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barão dos Colchões | Colchões com massagem e ímãs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barão dos Colchões | O colchão que faz massagem</title>
 <meta name="description" content="Colchões com massageador, travesseiros com ímãs, bases e cabeceiras. Fale com a Barão dos Colchões pelo WhatsApp.">
-<meta name="theme-color" content="#F3B52F">
+<meta name="theme-color" content="#111113">
 <meta property="og:title" content="Barão dos Colchões">
-<meta property="og:description" content="Colchões com massagem e ímãs. Venha sentir na loja.">
+<meta property="og:description" content="O colchão que faz massagem. Venha sentir na loja.">
 <meta property="og:image" content="https://baraodoscolchoes.vercel.app/img/fachada.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gabarito:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <!-- Para trocar o WhatsApp: substitua 5582996022514 (links) e (82) 99602-2514 (texto) neste arquivo. -->
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.6a8.6 8.6 0 1 1 3.3 3.2z"/><path fill="currentColor" d="M9.2 7.6c.3-.3.8-.2 1 .2l.7 1.6c.1.3 0 .6-.2.8l-.5.6c.6 1.3 1.6 2.2 2.9 2.8l.7-.7c.2-.2.5-.3.8-.2l1.6.8c.4.2.5.6.3 1-.4 1-1.4 1.6-2.5 1.4-3-.6-5.3-2.9-5.9-5.8-.2-1 .3-2 1.1-2.5z"/></symbol></svg>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
-  <a href="#conteudo" class="marca"><img src="img/logo-preto.png" alt="Barão dos Colchões" width="640" height="246"></a>
+  <a href="#conteudo" class="marca"><img src="img/logo-dourado.png" alt="Barão dos Colchões" width="640" height="246"></a>
   <nav aria-label="Principal">
     <a href="#produtos">Produtos</a>
     <a href="#loja">A loja</a>
-    <a href="#pedido">Pedir preço</a>
+    <a class="nav-pedido" href="#pedido">Pedir preço</a>
   </nav>
 </header>
 
 <main id="conteudo">
-  <section class="abre">
+  <section class="abre" id="abre">
+    <canvas id="colchao" aria-hidden="true"></canvas>
     <div class="abre-texto">
-      <h1>Colchões com massagem e ímãs. Venha sentir na loja.</h1>
-      <p>Ligue o massageador, compare os modelos e tire suas dúvidas com quem entende. Se preferir, comece a conversa pelo WhatsApp.</p>
-      <div class="acoes">
-        <a class="botao" href="https://wa.me/5582996022514?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20colch%C3%B5es." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
-        <a class="link" href="#produtos">Ver produtos</a>
-      </div>
+      <h1>O colchão que faz massagem</h1>
+      <p>Aqui você vê a vibração. Na loja, você sente.</p>
+      <a class="botao" href="https://wa.me/5582996022514?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20colch%C3%B5es." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Chamar no WhatsApp</a>
     </div>
-    <img class="abre-foto" src="img/fachada.jpg" width="1200" height="1200" alt="Fabricio Carvalho em frente à fachada da loja, decorada com balões pretos e amarelos" fetchpriority="high">
+    <div class="controle" role="group" aria-label="Demonstração da massagem">
+      <button id="liga" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Ligar massagem</span></button>
+      <label for="forca">Intensidade <b id="nivel">3</b></label>
+      <input id="forca" type="range" min="1" max="5" value="3">
+    </div>
   </section>
 
-  <section class="produtos" id="produtos">
-    <img src="img/colchoes.jpg" width="1000" height="1054" loading="lazy" alt="Colchões com base e cabeceiras estofadas em exposição na loja">
-    <div>
-      <h2>O quarto inteiro, no mesmo lugar</h2>
-      <dl>
-        <div><dt>Colchão com massageador</dt><dd>Vibromassagem acionada por controle com fio, sem sair da cama.</dd></div>
-        <div><dt>Travesseiro com ímãs</dt><dd>Espuma perfilada e 24 ímãs em cada travesseiro.</dd></div>
-        <div><dt>Base para colchão</dt><dd>Modelos em tons claros e escuros, para combinar com o seu colchão.</dd></div>
-        <div><dt>Cabeceira estofada</dt><dd>Em placas ou com acabamento de botões.</dd></div>
-      </dl>
-    </div>
+  <section class="produtos" id="produtos" aria-label="Produtos">
+    <article class="p-branco"><div><h2>Colchão com massageador</h2><p>A vibromassagem liga e desliga no controle com fio, sem você sair da cama.</p><a href="#pedido" data-item="um colchão com massageador">Pedir preço do colchão</a></div><img src="img/p-massagem.jpg" width="900" height="900" loading="lazy" alt="Fabricio mostra o controle do massageador a um visitante sentado no colchão"></article>
+    <article class="p-ouro"><div><h2>Travesseiro com 24 ímãs</h2><p>Espuma perfilada por fora, ímãs por dentro.</p><a href="#pedido" data-item="travesseiros">Pedir preço do travesseiro</a></div><img src="img/p-travesseiro.jpg" width="900" height="900" loading="lazy" alt="Dois travesseiros com ímãs sobre um colchão"></article>
+    <article class="p-gelo"><div><h2>Base que combina</h2><p>Opções em tons claros e escuros para montar o conjunto com o seu colchão.</p><a href="#pedido" data-item="um colchão com base">Pedir preço do conjunto</a></div><img src="img/p-base.jpg" width="900" height="900" loading="lazy" alt="Base branca acolchoada com pés cromados"></article>
+    <article class="p-preto"><div><h2>Cabeceira estofada</h2><p>Em placas ou com acabamento de botões, para fechar o quarto.</p><a href="#pedido" data-item="uma cabeceira">Pedir preço da cabeceira</a></div><img src="img/p-cabeceira.jpg" width="900" height="900" loading="lazy" alt="Cabeceira cinza estofada com botões"></article>
   </section>
 
   <section class="loja" id="loja" aria-labelledby="t-loja">
     <h2 id="t-loja">Chegue, sente e pergunte</h2>
     <div class="xadrez">
-      <img class="foto" src="img/loja-1.jpg" width="720" height="1080" loading="lazy" alt="Fabricio e uma visitante com o controle do massageador ao lado de um colchão">
+      <div class="foto"><img src="img/loja-1.jpg" width="720" height="1080" loading="lazy" alt="Fabricio e uma visitante com o controle do massageador ao lado de um colchão"></div>
       <div class="casa clara"><img src="img/logo-preto.png" alt="" loading="lazy"></div>
-      <img class="foto" src="img/loja-3.jpg" width="720" height="1080" loading="lazy" alt="Fabricio demonstra o controle do massageador a um visitante sentado no colchão">
+      <div class="foto"><img src="img/loja-3.jpg" width="720" height="1080" loading="lazy" alt="Fabricio conversa com um visitante sentado no colchão"></div>
       <div class="casa escura"><img src="img/logo-dourado.png" alt="" loading="lazy"></div>
-      <img class="foto" src="img/loja-2.jpg" width="720" height="1080" loading="lazy" alt="Fabricio apresenta um colchão a uma visitante">
+      <div class="foto"><img src="img/loja-2.jpg" width="720" height="1080" loading="lazy" alt="Fabricio apresenta um colchão a uma visitante"></div>
       <div class="casa escura"><img src="img/logo-dourado.png" alt="" loading="lazy"></div>
       <div class="casa clara"><img src="img/logo-preto.png" alt="" loading="lazy"></div>
     </div>
   </section>
 
   <section class="dono">
+    <img src="img/fachada.jpg" width="1200" height="1200" loading="lazy" alt="Fabricio Carvalho em frente à fachada da loja">
     <div>
       <h2>Quem recebe você é o Fabricio</h2>
-      <p>Fabricio Carvalho é o CEO da Barão dos Colchões. Na loja, ele mostra os modelos, liga o massageador e explica como cada um funciona.</p>
-      <a class="botao dourado" href="https://wa.me/5582996022514?text=Ol%C3%A1!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir endereço e horário</a>
+      <p>Fabricio Carvalho é o CEO da Barão dos Colchões. Ele mostra os modelos, liga o massageador e explica como cada um funciona.</p>
+      <a class="botao escuro" href="https://wa.me/5582996022514?text=Ol%C3%A1!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Pedir endereço e horário</a>
     </div>
-    <img src="img/fabricio.jpg" width="1000" height="1250" loading="lazy" alt="Fabricio Carvalho de braços abertos entre os colchões da loja">
   </section>
 
   <section class="pedido" id="pedido">
-    <div>
-      <h2>Peça o preço em três toques</h2>
-      <p>Escolha o que procura. A mensagem fica pronta e você envia pelo WhatsApp.</p>
-    </div>
+    <h2>Monte sua mensagem e peça o preço</h2>
     <form id="form">
-      <fieldset><legend>O que você procura?</legend>
-        <label><input type="radio" name="item" value="um colchão com massageador" checked><span>Colchão com massageador</span></label>
-        <label><input type="radio" name="item" value="um colchão com base"><span>Colchão com base</span></label>
-        <label><input type="radio" name="item" value="uma cabeceira"><span>Cabeceira</span></label>
-        <label><input type="radio" name="item" value="travesseiros"><span>Travesseiros</span></label>
-      </fieldset>
-      <fieldset id="tamanhos"><legend>Qual tamanho?</legend>
-        <label><input type="radio" name="tam" value="solteiro"><span>Solteiro</span></label>
-        <label><input type="radio" name="tam" value="casal" checked><span>Casal</span></label>
-        <label><input type="radio" name="tam" value="queen"><span>Queen</span></label>
-        <label><input type="radio" name="tam" value="king"><span>King</span></label>
-        <label><input type="radio" name="tam" value=""><span>Não sei ainda</span></label>
-      </fieldset>
-      <fieldset><legend>Como prefere ver?</legend>
-        <label><input type="radio" name="ver" value="Quero ver na loja." checked><span>Na loja</span></label>
-        <label><input type="radio" name="ver" value="Pode me enviar fotos?"><span>Por fotos</span></label>
-      </fieldset>
-      <output id="previa" aria-live="polite"></output>
-      <button class="botao" type="submit"><svg aria-hidden="true"><use href="#zap"/></svg>Enviar no WhatsApp</button>
+      <div>
+        <fieldset><legend>O que você procura?</legend>
+          <label><input type="radio" name="item" value="um colchão com massageador" checked><span>Colchão com massageador</span></label>
+          <label><input type="radio" name="item" value="um colchão com base"><span>Colchão com base</span></label>
+          <label><input type="radio" name="item" value="uma cabeceira"><span>Cabeceira</span></label>
+          <label><input type="radio" name="item" value="travesseiros"><span>Travesseiros</span></label>
+        </fieldset>
+        <fieldset id="tamanhos"><legend>Qual tamanho?</legend>
+          <label><input type="radio" name="tam" value="solteiro"><span>Solteiro</span></label>
+          <label><input type="radio" name="tam" value="casal" checked><span>Casal</span></label>
+          <label><input type="radio" name="tam" value="queen"><span>Queen</span></label>
+          <label><input type="radio" name="tam" value="king"><span>King</span></label>
+          <label><input type="radio" name="tam" value=""><span>Não sei ainda</span></label>
+        </fieldset>
+        <fieldset><legend>Como prefere ver?</legend>
+          <label><input type="radio" name="ver" value="Quero ver na loja." checked><span>Na loja</span></label>
+          <label><input type="radio" name="ver" value="Pode me enviar fotos?"><span>Por fotos</span></label>
+        </fieldset>
+      </div>
+      <div class="conversa">
+        <p>Sua mensagem</p>
+        <output id="previa" aria-live="polite"></output>
+        <button class="botao" type="submit"><svg aria-hidden="true"><use href="#zap"/></svg>Enviar no WhatsApp</button>
+      </div>
     </form>
   </section>
 </main>
 
 <footer>
   <img src="img/logo-dourado.png" alt="Barão dos Colchões" width="640" height="246" loading="lazy">
-  <p class="contatos">
-    <a id="zap-link" href="https://wa.me/5582996022514" target="_blank" rel="noopener">WhatsApp (82) 99602-2514</a>
-    <a href="https://www.instagram.com/baraodoscolchoesmagneticos/" target="_blank" rel="noopener">@baraodoscolchoesmagneticos</a>
-  </p>
-  <p class="nota">Nossos produtos não substituem tratamento médico. Se você usa marca-passo ou outro implante eletrônico, converse com seu médico antes de usar produtos com ímãs.</p>
+  <div>
+    <p class="contatos">
+      <a id="zap-link" href="https://wa.me/5582996022514" target="_blank" rel="noopener">WhatsApp (82) 99602-2514</a>
+      <a href="https://www.instagram.com/baraodoscolchoesmagneticos/" target="_blank" rel="noopener">@baraodoscolchoesmagneticos</a>
+    </p>
+    <p class="nota">Nossos produtos não substituem tratamento médico. Se você usa marca-passo ou outro implante eletrônico, converse com seu médico antes de usar produtos com ímãs.</p>
+  </div>
 </footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.6a8.6 8.6 0 1 1 3.3 3.2z"/><path fill="currentColor" d="M9.2 7.6c.3-.3.8-.2 1 .2l.7 1.6c.1.3 0 .6-.2.8l-.5.6c.6 1.3 1.6 2.2 2.9 2.8l.7-.7c.2-.2.5-.3.8-.2l1.6.8c.4.2.5.6.3 1-.4 1-1.400 1.600-2.500 1.400-3-.6-5.300-2.900-5.900-5.800-.2-1 .3-2 1.100-2.500z"/></symbol></svg>
-<script>
-const form = document.getElementById('form'), previa = document.getElementById('previa'), tamanhos = document.getElementById('tamanhos');
-function mensagem() {
-  const d = new FormData(form), item = d.get('item'), tam = d.get('tam');
-  const semTamanho = item === 'travesseiros';
-  tamanhos.hidden = semTamanho;
-  const parte = semTamanho ? '' : tam ? `, tamanho ${tam}` : ' (ainda não sei o tamanho)';
-  return `Olá! Vim pelo site e procuro ${item}${parte}. ${d.get('ver')} Qual é o preço?`;
-}
-const atualizar = () => { previa.textContent = mensagem(); };
-form.addEventListener('change', atualizar);
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  window.open(document.getElementById('zap-link').href + '?text=' + encodeURIComponent(mensagem()), '_blank', 'noopener');
-});
-atualizar();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
