@@ -27,14 +27,25 @@
 <!-- Contato, modo e recursos: js/config.js. Produtos: dados/catalogo.json. Guia: docs/DADOS.md. -->
 <body>
 <a class="pular" href="#escolha">Pular para a escolha</a>
+<header class="topo">
+<a class="marca" href="#inicio"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões, início"></a>
+<nav aria-label="Principal"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a></nav>
+<div class="lado so-js">
+<a class="situacao" href="#loja" data-situacao hidden></a>
+<a class="bt ouro" href="#contato" data-acao="preco" data-origem="topo">Pedir valores</a>
+<button id="abrir-menu" type="button" aria-haspopup="dialog">Menu</button>
+</div>
+</header>
+<dialog id="menu" aria-label="Menu">
+<div class="menu-topo"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões"><button class="fechar-menu" type="button">Fechar</button></div>
+<nav aria-label="Menu"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<div class="menu-pe"><p class="situacao" data-situacao hidden></p>
+<p>Av. Gov. Lamenha Filho, 1845<br>Feitosa, Maceió</p>
+<a class="bt ouro" href="#contato" data-acao="preco" data-origem="topo">Pedir valores no WhatsApp</a></div>
+</dialog>
 <main>
 <section class="abertura" id="inicio">
 <div class="fundo"><img src="img/quarto-1280.webp" srcset="img/quarto-960.webp 960w, img/quarto-1280.webp 1280w, img/quarto-1536.webp 1536w" sizes="(max-width:600px) 960px, 100vw" width="1536" height="1024" alt="Quarto com um colchão da Barão, em imagem ilustrativa" fetchpriority="high"><i class="abajur"></i></div>
-<header class="topo">
-<a href="#inicio"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões"></a>
-<nav aria-label="Principal"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
-<details class="menu"><summary>Menu</summary><div><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div></details>
-</header>
 <h1 id="titulo">Durma como um <em>Barão.</em></h1>
 <div class="pe">
 <p>Colchões magnéticos em Maceió. Compare tamanhos e peça fotos e valores à nossa equipe.</p>

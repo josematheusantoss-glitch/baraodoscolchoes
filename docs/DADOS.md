@@ -7,6 +7,7 @@
 | `modo` | `'demonstracao'` mostra a mensagem na tela. `'comercial'` abre o WhatsApp. |
 | `contato.whatsapp` | Número com 55 e DDD, só dígitos. |
 | `contato.whatsappVisivel` | Número escrito para leitura. Atualize junto, também no fim do `index.html`. |
+| `horario` | Controla o aviso "Aberta até 18h" do cabeçalho. Em feriado nacional de data fixa, ele pede para confirmar. Carnaval, Sexta-feira Santa e feriados locais não são reconhecidos. Mude junto com o `index.html`. |
 | `recursos.sensor`, `recursos.massagem` | `false` remove a demonstração. |
 | `titulo` | `'a'` ou `'b'`. Para ver sem trocar: `?titulo=b`. |
 

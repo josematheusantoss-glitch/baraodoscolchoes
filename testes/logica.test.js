@@ -118,3 +118,20 @@ test('sensor: 100% na superfície e queda contínua', async () => {
   assert.equal(relativo(0), 100);
   for (let z = 1; z <= 30; z++) assert.ok(relativo(z) < relativo(z - 1) && relativo(z) > 0);
 });
+
+test('horário da loja no fuso de Maceió', async () => {
+  const { situacao } = await import('../js/horario.js');
+  const em = iso => situacao(config.horario, new Date(`${iso}:00-03:00`))?.texto;
+  assert.equal(em('2027-01-04T08:29'), 'Abre hoje às 8h30'); // segunda
+  assert.equal(em('2027-01-04T08:30'), 'Aberta até 18h');
+  assert.equal(em('2027-01-04T18:00'), 'Abre amanhã às 8h30');
+  assert.equal(em('2027-01-08T19:00'), 'Abre amanhã às 8h30'); // sexta à noite
+  assert.equal(em('2027-01-09T13:59'), 'Aberta até 14h'); // sábado
+  assert.equal(em('2027-01-09T14:00'), 'Abre segunda às 8h30');
+  assert.equal(em('2027-01-10T10:00'), 'Abre amanhã às 8h30'); // domingo
+  assert.equal(em('2027-01-01T10:00'), 'Feriado: confirme o horário');
+  assert.equal(em('2026-12-31T19:00'), 'Feriado amanhã: confirme');
+  assert.equal(em('2026-12-31T10:00'), 'Aberta até 18h');
+  assert.equal(em('2026-10-10T15:00'), 'Confirme o horário de segunda'); // 12/10 é feriado
+  assert.equal(situacao({}, new Date('2027-01-04T12:00:00-03:00')), null);
+});

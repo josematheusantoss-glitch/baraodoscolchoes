@@ -7,6 +7,7 @@ import { mostrarCatalogo } from './modelos.js';
 import { iniciarContato, iniciarAtalho } from './contato.js';
 import { iniciarGuia } from './guia.js';
 import { iniciarCamadas } from './camadas.js';
+import { iniciarCabecalho } from './cabecalho.js';
 import { iniciarAmpliacao } from './ampliacao.js';
 import { iniciarSensor } from './sensor.js';
 import { iniciarMassagem } from './massagem.js';
@@ -42,6 +43,7 @@ tentar(() => {
   if (campanha.destaque) { $('destaque').textContent = campanha.destaque.texto; $('destaque').href = campanha.destaque.ancora; }
 });
 
+tentar(() => iniciarCabecalho({ horario: config.horario }));
 tentar(() => iniciarCamadas({ registrar }));
 
 /* Demonstrações opcionais: só começam quando a pessoa abre */
@@ -64,6 +66,3 @@ botoes.forEach((b, i) => b.addEventListener('click', () => {
   fotos.forEach((f, n) => f.classList.toggle('on', n === i));
   botoes.forEach((x, n) => x.setAttribute('aria-pressed', n === i));
 }));
-const menu = document.querySelector('.menu');
-menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
-menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
