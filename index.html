@@ -65,6 +65,14 @@ label b{display:block;font-size:17px;margin-bottom:3px}
 .black{background:#19150f;color:white;border:none}
 .prefs .btn{margin-top:30px}
 .prefs small{color:#665844;margin-top:14px}
+#barao{display:grid;grid-template-columns:46% 1fr;grid-template-rows:auto 1fr;column-gap:6vw;row-gap:clamp(30px,3.4vw,60px);padding:clamp(56px,7vw,130px) var(--pad);background:#0b0a08}
+#barao img{border-radius:14px;object-fit:cover}
+.fachada{grid-row:1/3}
+.fachada img{height:100%;object-position:50% 0}
+.recebe p{color:#d2ccc1;margin:24px 0 30px;max-width:46ch;font-size:clamp(16px,1.2vw,21px)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-self:end}
+.fotos img{aspect-ratio:1;height:auto}
+figcaption{font-size:13px;color:#c9c0b1;margin-top:10px}
 #loja{text-align:center;padding:8vw var(--pad);background:radial-gradient(ellipse at 50% 120%,#422c17,transparent 70%)}
 #loja .label,#loja .row{justify-content:center}
 #loja .label:before{display:none}
@@ -74,11 +82,7 @@ footer{padding:30px var(--pad);gap:20px;flex-wrap:wrap;font-size:13px;color:#d6c
 footer a{display:flex;gap:8px;align-items:center}
 dialog{padding:36px;border:1px solid #dbb56d66;border-radius:20px;max-width:min(92vw,490px);color:var(--bone);background:#171410}
 dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}
-dialog h2{font-size:38px;letter-spacing:-.03em;margin:20px 0}
-dialog .round{position:absolute;right:15px;top:15px;width:34px;height:34px;font-size:23px}
-textarea{display:block;width:100%;background:#fff1;border:1px solid #fff3;border-radius:10px;color:inherit;padding:16px;margin:18px 0;font:inherit;resize:vertical}
 dialog .btn{width:100%;margin:10px 0}
-dialog small{margin-top:10px}
 @media(max-width:1000px){:root{--pad:5vw}nav{gap:2vw;font-size:13px}.copy p{max-width:33vw}#camadas{grid-template-columns:49% 49%}.prefs{padding:55px 4vw}}
 @media(max-width:760px){
 :root{--pad:6vw}
@@ -105,6 +109,9 @@ h1{font-size:clamp(56px,15.5vw,84px)}
 #camadas{padding:64px var(--pad);position:relative}
 #escolha>img{min-height:0;height:68vw}
 .prefs,#loja{padding:56px var(--pad)}
+#barao{display:flex;flex-direction:column;align-items:stretch;gap:32px;padding:56px var(--pad)}
+.recebe .btn{width:100%}
+.fotos{gap:12px;align-self:auto}
 .prefs .btn{width:100%}
 #loja .row{flex-direction:column}
 footer{justify-content:center;flex-direction:column}
@@ -208,8 +215,8 @@ output{display:block;font:normal clamp(36px,3.8vw,78px)/1.25 Georgia,serif;lette
 <section class="hero" id="inicio">
 <header>
 <a href="#inicio" class="logo"><img src="logo.png" alt="Barão dos Colchões"></a>
-<nav aria-label="Menu principal"><a href="#camadas">Camadas</a><a href="#campo">Como funciona</a><a href="#escolha">Tamanhos</a><a href="#loja">A Barão</a></nav>
-<a class="btn" href="https://bit.ly/baraodoscolchoes" target="_blank" rel="noopener">Falar com a loja <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
+<nav aria-label="Menu principal"><a href="#camadas">Camadas</a><a href="#campo">Como funciona</a><a href="#escolha">Tamanhos</a><a href="#barao">A Barão</a></nav>
+<a class="btn" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Falar com a loja <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
 </header>
 <div class="visual" aria-hidden="true">
 <div class="scene active"><img src="inicio.webp" alt=""></div>
@@ -354,16 +361,29 @@ output{display:block;font:normal clamp(36px,3.8vw,78px)/1.25 Georgia,serif;lette
 <label><input type="radio" name="touch" value="Prefiro um toque firme."><span>Firme</span></label>
 <label><input type="radio" name="touch" value="Gostaria de ajuda para escolher a firmeza." checked><span>Tenho dúvida</span></label>
 </fieldset>
-<button class="btn black" type="submit">Preparar minha consulta <svg><use href="#arrow"/></svg></button>
-<small>Medidas de referência. Consulte outras opções com a loja.</small>
+<button class="btn black" type="submit">Consultar no WhatsApp <svg><use href="#arrow"/></svg></button>
+<small>A mensagem abre pronta no WhatsApp e você confirma o envio. Medidas de referência; consulte outras opções com a loja.</small>
 </form>
+</div>
+</section>
+<section id="barao">
+<figure class="fachada"><img src="img/fachada.jpg" width="1200" height="1200" loading="lazy" alt="Fabricio Carvalho em frente à fachada da Barão dos Colchões"></figure>
+<div class="recebe">
+<div class="label">A Barão de perto</div>
+<h2>Quem recebe você é o <em>Fabricio.</em></h2>
+<p>Fabricio Carvalho é o CEO da Barão dos Colchões. Na loja, ele mostra os modelos, liga o massageador e explica como cada um funciona.</p>
+<a class="btn gold" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Pedir endereço e horário <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="fotos">
+<figure><img src="img/p-massagem.jpg" width="900" height="900" loading="lazy" alt="Mão segura o controle com fio do massageador ao lado de um colchão"><figcaption>O controle do massageador</figcaption></figure>
+<figure><img src="img/colchoes.jpg" width="1000" height="1054" loading="lazy" alt="Colchões com base, cabeceiras e travesseiros em exposição"><figcaption>Colchões em exposição na loja</figcaption></figure>
 </div>
 </section>
 <section id="loja">
 <div class="label">Barão dos Colchões • Maceió, AL</div>
 <h2>Mais de <em>12 mil</em><br>clientes satisfeitos.</h2>
 <p>Conheça nossa loja em Maceió. Além dos colchões TPT magnéticos, você encontra opções de box baú e sofás.</p>
-<div class="row"><a class="btn gold" href="https://bit.ly/baraodoscolchoes" target="_blank" rel="noopener">Falar com a loja <svg><use href="#arrow"/></svg></a>
+<div class="row"><a class="btn gold" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Falar com a loja <svg><use href="#arrow"/></svg></a>
 <a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/baraodoscolchoesmagneticos/reels/">Ver vídeos no Instagram <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a></div>
 <small>Número de clientes informado pela Barão em seu perfil no Instagram.</small>
 </section>
@@ -371,17 +391,9 @@ output{display:block;font:normal clamp(36px,3.8vw,78px)/1.25 Georgia,serif;lette
 <footer>
 <a class="logo" href="#inicio"><img src="logo.png" alt="Barão dos Colchões"></a>
 <a href="https://www.instagram.com/baraodoscolchoesmagneticos/" target="_blank" rel="noopener">@baraodoscolchoesmagneticos</a>
+<a href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">WhatsApp (82) 99602-2514</a>
 <a href="#inicio">Voltar ao topo <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a>
 </footer>
-<dialog aria-labelledby="title">
-<button class="round" id="close" aria-label="Fechar">×</button>
-<h2 id="title">Sua consulta</h2>
-<p>Copie a mensagem e cole no canal de atendimento da Barão.</p>
-<textarea id="msg" aria-label="Mensagem para a loja" rows="6"></textarea>
-<button class="btn gold" id="copy">Copiar mensagem</button>
-<a class="btn" href="https://bit.ly/baraodoscolchoes" target="_blank" rel="noopener">Abrir atendimento <svg style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a>
-<small id="status" aria-live="polite">Nada é enviado automaticamente.</small>
-</dialog>
 <script>
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 let current=0;
@@ -528,18 +540,12 @@ field.onpointerdown=e=>{field.setPointerCapture(e.pointerId);locate(e)};
 field.onpointermove=e=>{if(field.hasPointerCapture(e.pointerId))locate(e)};
 field.onpointerup=e=>{field.releasePointerCapture(e.pointerId)};
 readAt(5);
-const modal=$('dialog:not(#closeup)'),msg=$('#msg');
+// Para trocar o WhatsApp, substitua 5582996022514 neste arquivo.
 $('#form').onsubmit=e=>{
  e.preventDefault();
  const data=new FormData(e.currentTarget);
- msg.value='Olá, Barão! Gostaria de conhecer os colchões TPT magnéticos no tamanho '+data.get('size')+'. '+data.get('touch')+' Quais modelos e valores estão disponíveis?';
- $('#status').textContent='Nada é enviado automaticamente.';
- modal.showModal();
-};
-$('#close').onclick=()=>modal.close();
-$('#copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(msg.value);$('#status').textContent='Mensagem copiada. Agora é só abrir o atendimento e colar.'}
- catch{msg.focus();msg.select();$('#status').textContent=document.execCommand?.('copy')?'Mensagem copiada.':'Texto selecionado. Use a opção Copiar do seu dispositivo.'}
+ const texto='Olá, Barão! Gostaria de conhecer os colchões TPT magnéticos no tamanho '+data.get('size')+'. '+data.get('touch')+' Quais modelos e valores estão disponíveis?';
+ window.open('https://wa.me/5582996022514?text='+encodeURIComponent(texto),'_blank','noopener');
 };
 </script>
 </body>
