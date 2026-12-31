@@ -2,40 +2,106 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Barão dos Colchões • Colchões magnéticos em Maceió</title>
-<meta name="description" content="Colchões magnéticos em Maceió. Veja como é por dentro, tire suas dúvidas e fale com a Barão dos Colchões pelo WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Colchões magnéticos em Maceió | Barão dos Colchões</title>
+<meta name="description" content="Colchões magnéticos em Maceió. Compare tamanhos, veja como é por dentro e peça fotos e valores à equipe da Barão dos Colchões.">
+<meta name="robots" content="noindex"><!-- prévia: remova ao publicar a versão aprovada -->
 <meta name="theme-color" content="#0d0704">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Durma como um Barão.">
-<meta property="og:description" content="Colchões magnéticos em Maceió. Fale com a Barão dos Colchões pelo WhatsApp.">
+<meta property="og:description" content="Colchões magnéticos em Maceió. Compare tamanhos e peça fotos e valores.">
 <meta property="og:image" content="https://baraodoscolchoes.vercel.app/img/compartilhar.jpg">
-<link rel="preload" as="image" href="quarto.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="js/principal.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
-<!-- Para trocar o WhatsApp: substitua 5582996022514 aqui e em site.js, e (82) 99602-2514 no rodapé. -->
+<!-- Contato, modo e recursos: js/config.js. Produtos: dados/catalogo.json. Guia: docs/DADOS.md. -->
 <body>
-<a class="pular" href="#camadas">Pular para o conteúdo</a>
+<a class="pular" href="#escolha">Pular para a escolha</a>
 <main>
 <section class="abertura" id="inicio">
-<div class="fundo"><img src="quarto.webp" width="1536" height="1024" alt="" fetchpriority="high"><i class="abajur"></i></div>
+<div class="fundo"><img src="img/quarto-1280.webp" srcset="img/quarto-960.webp 960w, img/quarto-1280.webp 1280w, img/quarto-1536.webp 1536w" sizes="(max-width:600px) 960px, 100vw" width="1536" height="1024" alt="Quarto com um colchão da Barão, em imagem ilustrativa" fetchpriority="high"><i class="abajur"></i></div>
 <header class="topo">
-<a href="#inicio"><img src="logo.png" alt="Barão dos Colchões"></a>
-<nav aria-label="Principal"><a href="#camadas">Por dentro</a><a href="#imas">Ímãs</a><a href="#loja">A loja</a></nav>
-<a class="bt claro" href="#pedido">Pedir preço</a>
+<a href="#inicio"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões"></a>
+<nav aria-label="Principal"><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<details class="menu"><summary>Menu</summary><div><a href="#escolha">Escolher</a><a href="#modelos">Modelos</a><a href="#camadas">Por dentro</a><a href="#loja">A loja</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div></details>
 </header>
-<h1>Durma como um <em>Barão.</em></h1>
-<div class="pe"><p>Colchões magnéticos em Maceió, com quem explica cada camada.</p><button class="luz" id="luz" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>Luz do quarto</span></button><a class="bt ouro" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<h1 id="titulo">Durma como um <em>Barão.</em></h1>
+<div class="pe">
+<p>Colchões magnéticos em Maceió. Compare tamanhos e peça fotos e valores à nossa equipe.</p>
+<div class="acoes">
+<a class="bt ouro" href="#contato" data-acao="preco" data-origem="abertura">Pedir valores no WhatsApp</a>
+<a class="texto" id="destaque" href="#escolha">Ajude-me a escolher</a>
+<a class="texto fino" href="#camadas">Ver por dentro</a>
+</div>
+<button class="luz so-js" id="luz" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>Luz do quarto</span></button>
+</div>
+</section>
+
+<section class="escolha" id="escolha">
+<div class="planta">
+<h2>Comece a conversa <em>por aqui.</em></h2>
+<svg viewBox="-2 -2 202 202" role="img" aria-labelledby="medida"><rect id="folga" x="20" y="0" width="158" height="198" rx="5"/><rect id="cama" class="vaga" x="30" y="0" width="138" height="188" rx="5"/><rect class="tv" id="tv1" x="35" y="7" width="61" height="33" rx="8"/><rect class="tv" id="tv2" x="102" y="7" width="61" height="33" rx="8"/></svg>
+<p id="medida">Medidas de referência: casal com 138 × 188 cm e queen com 158 × 198 cm.</p>
+</div>
+<form id="guia" class="so-js">
+<fieldset><legend>Qual tamanho você procura?</legend>
+<label><input type="radio" name="tamanho" value="" checked><span>Ainda não sei</span></label>
+<label><input type="radio" name="tamanho" value="casal"><span>Casal</span></label>
+<label><input type="radio" name="tamanho" value="queen"><span>Queen</span></label>
+</fieldset>
+<fieldset><legend>Prefere um toque macio ou firme?</legend>
+<label><input type="radio" name="firmeza" value="" checked><span>Quero ajuda</span></label>
+<label><input type="radio" name="firmeza" value="macio"><span>Macio</span></label>
+<label><input type="radio" name="firmeza" value="firme"><span>Firme</span></label>
+</fieldset>
+<details class="mais" id="mais"><summary>Mais preferências, se quiser</summary>
+<fieldset><legend>O que mais chama sua atenção?</legend>
+<label><input type="radio" name="interesse" value="" checked><span>Sem preferência</span></label>
+<label><input type="radio" name="interesse" value="imas"><span>Ímãs</span></label>
+<label><input type="radio" name="interesse" value="massageador"><span>Massageador</span></label>
+<label><input type="radio" name="interesse" value="ambos"><span>Os dois</span></label>
+</fieldset>
+<fieldset><legend>O que você precisa?</legend>
+<label><input type="radio" name="conjunto" value="" checked><span>Vou decidir depois</span></label>
+<label><input type="radio" name="conjunto" value="colchao"><span>Só o colchão</span></label>
+<label><input type="radio" name="conjunto" value="base"><span>Com base</span></label>
+<label><input type="radio" name="conjunto" value="completo"><span>Base e cabeceira</span></label>
+</fieldset>
+<fieldset><legend>Como prefere continuar?</legend>
+<label><input type="radio" name="atendimento" value="" checked><span>Tanto faz</span></label>
+<label><input type="radio" name="atendimento" value="fotos"><span>Receber fotos</span></label>
+<label><input type="radio" name="atendimento" value="visita"><span>Ver na loja</span></label>
+</fieldset>
+</details>
+<div class="resumo">
+<p>Sua mensagem</p>
+<output id="previa" aria-live="polite"></output>
+<a class="bt preto" href="#contato" data-acao="guia" data-origem="guia">Levar para o WhatsApp</a>
+<button class="texto" id="limpar" type="button" hidden>Limpar escolhas</button>
+</div>
+</form>
+<p class="sem-js">Diga à equipe o tamanho e o toque que você prefere. O WhatsApp está no fim da página.</p>
+</section>
+
+<section class="modelos" id="modelos">
+<h2>Modelos <em>e valores.</em></h2>
+<div id="catalogo" aria-live="polite">
+<p>A equipe confirma modelos, valores e disponibilidade no atendimento.</p>
+</div>
 </section>
 
 <section class="camadas" id="camadas" aria-label="Por dentro do colchão">
 <div class="fixo">
-<svg viewBox="0 0 1254 1160" role="img" aria-label="Colchão que se abre em três camadas: tampo, manta com ímãs e base">
+<div class="visual">
+<img class="sem-js" src="img/camadas-1000.webp" width="1000" height="1000" loading="lazy" alt="Colchão separado em tampo, manta com ímãs e base">
+<svg class="so-js" viewBox="0 0 1254 1160" role="img" aria-label="Colchão que se abre em três camadas: tampo, manta com ímãs e base">
 <defs>
-<image id="peca" href="camadas.webp" width="1254" height="1254"/>
+<image id="peca" width="1254" height="1254"/>
 <clipPath id="p1"><path d="M81 396 Q76 382 91 360 L225 162 Q240 137 288 137 Q470 128 554 124 L783 129 Q1000 100 1025 160 L1161 360 Q1176 383 1167 399 Q1177 425 1126 427 H128 Q75 426 81 396Z"/></clipPath>
 <clipPath id="p2"><path d="M88 655 L196 503 Q204 489 242 489 H1015 Q1040 488 1056 506 L1161 653 Q1172 680 1133 681 H122 Q78 682 88 655Z"/></clipPath>
 <clipPath id="p3"><path d="M83 901 Q79 889 90 876 L192 745 Q207 728 251 728 H1004 Q1045 728 1060 748 L1159 878 Q1169 894 1162 902 Q1176 972 1162 1080 Q1158 1105 1111 1104 H130 Q83 1105 82 1079 Q70 967 83 901Z"/></clipPath>
@@ -44,82 +110,115 @@
 <g data-p="1" class="on"><use href="#peca" clip-path="url(#p2)"/></g>
 <g data-p="0" class="on"><use href="#peca" clip-path="url(#p1)"/></g>
 </svg>
+<small>Imagem ilustrativa. Os materiais e a posição dos ímãs variam conforme o modelo.</small>
+</div>
 <div>
 <div class="passos">
-<div class="on"><h2>Role para <em>abrir.</em></h2><p>Por fora, um colchão. Por dentro, três camadas.</p></div>
-<div><h2>O tampo <em>acolhe.</em></h2><p>Tecido e enchimento cedem sob o peso do corpo.</p><img src="tampo.webp" width="1536" height="1024" loading="lazy" alt="Costura e relevo do tecido, de perto"></div>
-<div><h2>Os ímãs <em>ficam aqui.</em></h2><p>Presos a uma manta logo abaixo do tampo.</p><img src="imas.webp" width="1536" height="1024" loading="lazy" alt="Ímãs em forma de disco presos à manta, de perto"></div>
-<div><h2>A base <em>sustenta.</em></h2><p>A espuma distribui o peso e recupera a forma.</p><img src="base.webp" width="1536" height="1024" loading="lazy" alt="Espuma e acabamento lateral, de perto"></div>
+<div class="on"><h2>Um colchão, <em>três camadas.</em></h2><p>Role a página ou escolha uma camada.</p></div>
+<div><h2>O tampo <em>acolhe.</em></h2><p>Tecido e enchimento cedem sob o peso do corpo.</p><button class="lupa" type="button" data-lupa="0"><img src="img/tampo-720.webp" width="720" height="480" loading="lazy" alt="Costura e relevo do tecido, de perto"><span>Ampliar costura</span></button></div>
+<div><h2>Os ímãs <em>ficam aqui.</em></h2><p>Presos a uma manta logo abaixo do tampo.</p><button class="lupa" type="button" data-lupa="1"><img src="img/imas-720.webp" width="720" height="480" loading="lazy" alt="Ímãs em forma de disco presos à manta, de perto"><span>Ampliar ímãs</span></button></div>
+<div><h2>A base <em>sustenta.</em></h2><p>A espuma distribui o peso e recupera a forma.</p><button class="lupa" type="button" data-lupa="2"><img src="img/base-720.webp" width="720" height="480" loading="lazy" alt="Espuma e acabamento lateral, de perto"><span>Ampliar base</span></button></div>
 </div>
-<div class="indice" role="group" aria-label="Ir para uma camada"><button type="button">Tampo</button><button type="button">Ímãs</button><button type="button">Base</button></div>
-<small>Imagem ilustrativa. Os materiais e a posição dos ímãs variam conforme o modelo.</small>
+<div class="indice so-js" role="group" aria-label="Escolher uma camada"><button type="button">Tampo</button><button type="button">Ímãs</button><button type="button">Base</button></div>
+<p class="saidas"><a class="texto" href="#contato" data-acao="tecnologia" data-origem="camadas">Perguntar quais modelos têm ímãs</a><a class="texto fino" href="#imas">Pular a demonstração</a></p>
 </div>
 </div>
 </section>
 
 <section class="imas" id="imas">
-<div class="foco" id="foco"><img src="imas.webp" width="1536" height="1024" loading="lazy" alt="Discos magnéticos distribuídos sobre a manta, em imagem ilustrativa"></div>
+<div class="foco" id="foco"><img src="img/imas-720.webp" srcset="img/imas-720.webp 720w, imas.webp 1536w" sizes="(max-width:900px) 100vw, 50vw" width="1536" height="1024" loading="lazy" alt="Discos magnéticos distribuídos sobre a manta, em imagem ilustrativa"></div>
 <div>
 <h2>Ímãs, <em>sem mistério.</em></h2>
 <dl>
-<dt>Precisa ligar na tomada?</dt><dd>Os ímãs, não. Eles são permanentes. O massageador, sim, usa energia.</dd>
+<dt>Precisa ligar na tomada?</dt><dd>Os ímãs, não: eles são permanentes. A vibromassagem é outro recurso, elétrico, e nem todo modelo tem.</dd>
 <dt>Alivia dores?</dt><dd>As pesquisas disponíveis não comprovam isso de forma conclusiva. Leia o que dizem o <a href="https://www.nccih.nih.gov/health/magnets-for-pain-what-you-need-to-know" target="_blank" rel="noopener">NCCIH</a> e o <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/colchoes-e-colchonetes-de-espuma/qual-a-posicao-do-inmetro-em-relacao-aos-colchoes-ou-colchonetes-chamados-de-terapeuticos" target="_blank" rel="noopener">Inmetro</a>.</dd>
 <dt>Quem deve evitar?</dt><dd>Quem usa marca-passo ou outro dispositivo médico deve consultar sua equipe de saúde antes de experimentar.</dd>
 </dl>
 </div>
-</section>
-
-<section class="pedido" id="pedido">
-<div class="planta"><h2>Comece a conversa <em>por aqui.</em></h2>
-<svg viewBox="-2 -2 202 202" role="img" aria-labelledby="medida"><rect id="folga" x="20" y="0" width="158" height="198" rx="5"/><rect id="cama" x="30" y="0" width="138" height="188" rx="5"/><rect class="tv" id="tv1" x="35" y="7" width="61" height="33" rx="8"/><rect class="tv" id="tv2" x="102" y="7" width="61" height="33" rx="8"/></svg>
-<p id="medida"></p></div>
-<form class="papo" id="form">
-<fieldset><legend>Qual tamanho você procura?</legend>
-<label><input type="radio" name="t" value="casal" checked><span>Casal</span></label>
-<label><input type="radio" name="t" value="queen"><span>Queen</span></label>
-<label><input type="radio" name="t" value=""><span>Ainda não sei</span></label>
-</fieldset>
-<fieldset><legend>Prefere um toque macio ou firme?</legend>
-<label><input type="radio" name="f" value="macio"><span>Macio</span></label>
-<label><input type="radio" name="f" value="firme"><span>Firme</span></label>
-<label><input type="radio" name="f" value="" checked><span>Quero ajuda</span></label>
-</fieldset>
-<output id="resposta" aria-live="polite"></output>
-<button class="bt ouro" type="submit">Enviar no WhatsApp</button>
-</form>
+<div class="demos so-js">
+<details id="demo-sensor"><summary>Ver como o campo muda com a distância</summary>
+<div class="demo">
+<svg id="campo" viewBox="0 0 600 340" role="img" aria-label="Corte de um ímã com linhas de campo e um sensor acima dele"><g id="linhas" fill="none" stroke="#f0b75d" stroke-width="1.6"></g><rect x="230" y="250" width="140" height="42" rx="5" fill="#d9a552"/><text x="300" y="277" text-anchor="middle">ÍMÃ</text><g id="sensor"><circle r="26" fill="#ffcb75" opacity=".3"/><circle r="13" fill="#fff2d6" stroke="#8a5b1c" stroke-width="3"/></g></svg>
+<div>
+<label class="faixa" for="distancia">Distância do ímã <b id="mm">5 mm</b></label>
+<input id="distancia" type="range" min="0" max="30" value="5">
+<p class="leitura"><b id="forca-campo"></b> do campo que existe na superfície do ímã</p>
+<small>Exemplo didático com um disco hipotético de 20 mm de diâmetro e 6 mm de espessura. Não é medição de um colchão da Barão nem indica benefício à saúde. <a href="https://www.supermagnete.it/eng/faq/How-do-you-calculate-the-magnetic-flux-density" target="_blank" rel="noopener">Ver a fórmula</a></small>
+</div>
+</div>
+</details>
+<details id="demo-massagem"><summary>Ver uma simulação da vibromassagem</summary>
+<div class="demo">
+<canvas id="tecido" width="800" height="480" role="img" aria-label="Tecido acolchoado que ondula quando a simulação está ligada"></canvas>
+<div>
+<button class="bt ouro" id="liga" type="button" aria-pressed="false">Ligar simulação</button>
+<label class="faixa" for="nivel">Intensidade <b id="nivel-texto">3</b></label>
+<input id="nivel" type="range" min="1" max="5" value="3">
+<small>Simulação visual. A vibromassagem é elétrica, diferente dos ímãs. Consulte quais modelos têm o recurso.</small>
+</div>
+</div>
+</details>
+</div>
 </section>
 
 <section class="loja" id="loja">
 <div class="galeria">
-<img class="on" src="img/fachada.jpg" width="1200" height="1200" loading="lazy" alt="Fabricio Carvalho em frente à fachada da Barão dos Colchões">
-<img src="img/colchoes.jpg" width="1000" height="1054" loading="lazy" alt="Colchões com base, cabeceiras e travesseiros em exposição na loja">
-<img src="img/p-massagem.jpg" width="900" height="900" loading="lazy" alt="Mão segura o controle com fio do massageador ao lado de um colchão">
-<img src="img/p-cabeceira.jpg" width="900" height="900" loading="lazy" alt="Cabeceira cinza com acabamento de botões e dois travesseiros">
+<img class="on" src="img/fachada-800.webp" srcset="img/fachada-800.webp 800w, img/fachada.jpg 1200w" sizes="(max-width:900px) 100vw, 54vw" width="1200" height="1200" loading="lazy" alt="Fabricio Carvalho em frente à fachada da Barão dos Colchões">
+<img src="img/colchoes-800.webp" width="800" height="843" loading="lazy" alt="Colchões com base, cabeceiras e travesseiros em exposição na loja">
+<img src="img/p-massagem-800.webp" width="800" height="800" loading="lazy" alt="Mão segura o controle com fio do massageador ao lado de um colchão">
+<img src="img/p-cabeceira-800.webp" width="800" height="800" loading="lazy" alt="Cabeceira cinza com acabamento de botões e dois travesseiros">
 </div>
 <div>
-<h2>Pode entrar. O <em>Fabricio</em> mostra tudo.</h2>
-<p>Fabricio Carvalho é o CEO da Barão. Veja os modelos de perto, ligue o massageador e pergunte o que quiser.</p>
-<a class="bt preto" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Pedir endereço e horário</a>
-<div class="fotos" role="group" aria-label="Fotos da loja"><button type="button" aria-pressed="true">Fachada</button><button type="button" aria-pressed="false">Colchões</button><button type="button" aria-pressed="false">Massageador</button><button type="button" aria-pressed="false">Cabeceiras</button></div>
+<h2>Pode entrar. A <em>casa</em> é sua.</h2>
+<p>Estas fotos são da nossa loja em Maceió. Na fachada, Fabricio Carvalho, CEO da Barão. Combine a visita pelo WhatsApp e confirme antes quais modelos estão expostos.</p>
+<p id="endereco" hidden></p>
+<a class="bt preto" href="#contato" data-acao="visita" data-origem="loja">Consultar uma visita</a>
+<div class="fotos so-js" role="group" aria-label="Fotos da loja"><button type="button" aria-pressed="true">Fachada</button><button type="button" aria-pressed="false">Colchões</button><button type="button" aria-pressed="false">Massageador</button><button type="button" aria-pressed="false">Cabeceiras</button></div>
+</div>
+</section>
+
+<section class="duvidas" id="duvidas">
+<h2>Antes de <em>comprar.</em></h2>
+<div>
+<details><summary>Quais são as medidas?</summary><p>Como referência, casal tem 138 × 188 cm e queen tem 158 × 198 cm. Meça o quarto e confirme com a equipe a medida do modelo que você escolher.</p></details>
+<details><summary>Vocês entregam na minha região?</summary><p>Prazo e custo dependem do endereço e do modelo. Pergunte sem compromisso.</p><a class="texto" href="#contato" data-acao="entrega" data-origem="duvidas">Consultar entrega para minha região</a></details>
+<details><summary>Como posso pagar e qual é a garantia?</summary><p>As condições variam conforme o modelo, e a equipe informa antes da compra.</p><a class="texto" href="#contato" data-acao="condicoes" data-origem="duvidas">Perguntar sobre pagamento e garantia</a></details>
+<details><summary>Posso experimentar antes?</summary><p>Consulte o endereço, o horário e os modelos expostos. A visita só fica marcada quando a equipe confirmar.</p><a class="texto" href="#contato" data-acao="visita" data-origem="duvidas">Consultar uma visita</a></details>
 </div>
 </section>
 
 <section class="convite" id="contato">
-<img src="inicio.webp" width="1774" height="887" loading="lazy" alt="">
+<img src="img/inicio-900.webp" srcset="img/inicio-900.webp 900w, img/inicio-1600.webp 1600w" sizes="(max-width:900px) 100vw, 86vw" width="1774" height="887" loading="lazy" alt="Colchão da Barão, em imagem ilustrativa">
 <div>
 <h2>Venha <em>deitar</em> antes de decidir.</h2>
-<p>Mais de 12 mil clientes, segundo o Instagram da loja.</p>
-<a class="bt ouro" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Quero%20visitar%20a%20loja.%20Pode%20me%20enviar%20o%20endere%C3%A7o%20e%20o%20hor%C3%A1rio%3F" target="_blank" rel="noopener">Marcar minha visita</a>
+<p id="clientes" hidden></p>
+<div class="acoes">
+<a class="bt ouro so-js" href="#contato" data-acao="contato" data-origem="contato">Falar com a equipe</a>
+</div>
+<p class="numero">WhatsApp <span id="numero">(82) 99602-2514</span></p>
 </div>
 </section>
 </main>
 <footer>
-<a href="#inicio"><img src="logo.png" alt="Barão dos Colchões, voltar ao topo" loading="lazy"></a>
-<a href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">WhatsApp (82) 99602-2514</a>
+<a href="#inicio"><img src="logo.png" width="440" height="175" alt="Barão dos Colchões, voltar ao topo" loading="lazy"></a>
 <a href="https://www.instagram.com/baraodoscolchoesmagneticos/" target="_blank" rel="noopener">@baraodoscolchoesmagneticos</a>
-<small>As imagens dos colchões são ilustrativas.</small>
+<small>As imagens de colchões em estúdio e no quarto são ilustrativas. As fotos da loja são reais.</small>
 </footer>
-<a class="bt ouro atalho" id="atalho" href="https://wa.me/5582996022514?text=Ol%C3%A1%2C%20Bar%C3%A3o!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20colch%C3%B5es." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-<script src="site.js"></script>
+<a class="bt ouro atalho so-js" id="atalho" href="#contato" data-acao="preco" data-origem="atalho">Pedir valores no WhatsApp</a>
+
+<dialog id="conversa" aria-labelledby="conversa-titulo">
+<h2 id="conversa-titulo">Prévia da mensagem</h2>
+<p id="conversa-aviso"></p>
+<blockquote id="conversa-texto"></blockquote>
+<p>Para: <b id="conversa-numero"></b></p>
+<div class="acoes"><button class="bt ouro" id="conversa-copiar" type="button">Copiar mensagem</button><button class="bt claro" id="conversa-fechar" type="button">Fechar</button></div>
+<p role="status" id="conversa-status"></p>
+</dialog>
+<dialog id="ampliada" aria-labelledby="ampliada-titulo">
+<div class="barra"><h2 id="ampliada-titulo"></h2><button class="bt claro" id="ampliada-fechar" type="button">Fechar</button></div>
+<div class="janela" id="janela" tabindex="0" role="group" aria-label="Imagem ampliada. Use as setas para mover quando houver zoom."><img alt="" id="ampliada-img" draggable="false"></div>
+<div class="barra"><button class="bt claro" id="ampliada-antes" type="button">Anterior</button><button class="bt ouro" id="ampliada-zoom" type="button">Aproximar</button><button class="bt claro" id="ampliada-depois" type="button">Próxima</button></div>
+<small>Imagem ilustrativa.</small>
+</dialog>
 </body>
 </html>

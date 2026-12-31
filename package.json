@@ -1,0 +1,9 @@
+{
+  "name": "barao-dos-colchoes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node ferramentas/servidor.mjs",
+    "test": "node --test testes/logica.test.js"
+  }
+}

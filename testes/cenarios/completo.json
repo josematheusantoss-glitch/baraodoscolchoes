@@ -1,0 +1,8 @@
+{ "produtos": [
+  { "id": "teste-um", "nome": "Modelo Teste Um", "publicado": true, "firmeza": "firme", "altura": "30 cm", "tecnologias": { "imas": true, "massageador": false }, "conjunto": ["colchao", "base"], "garantia": "TESTE", "prazo": null, "foto": null,
+    "variantes": [ { "tamanho": "casal", "preco": 1000, "precoValidoAte": "2999-12-31", "estoque": "disponivel" }, { "tamanho": "queen", "preco": 1200, "precoValidoAte": "2999-12-31", "estoque": "disponivel" } ] },
+  { "id": "teste-dois", "nome": "Modelo Teste Dois", "publicado": true, "firmeza": "macio", "altura": "28 cm", "tecnologias": { "imas": true, "massageador": true }, "conjunto": ["colchao"], "garantia": "TESTE", "prazo": "TESTE", "foto": null,
+    "variantes": [ { "tamanho": "queen", "preco": 1500, "precoValidoAte": "2000-01-01", "estoque": null } ] },
+  { "id": "teste-tres", "nome": "Modelo Teste Três", "publicado": true, "firmeza": "firme", "tecnologias": {}, "variantes": [ { "tamanho": "queen", "preco": null, "estoque": "disponivel" } ] },
+  { "id": "teste-oculto", "nome": "Oculto", "publicado": false, "variantes": [] }
+] }

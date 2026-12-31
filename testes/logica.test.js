@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { criarMensagem, criarLink, lerLink, destino, intencoes } from '../js/mensagens.js';
+import { criarSelecao } from '../js/selecao.js';
+import { lerCatalogo, carregarCatalogo, recomendar, comparar, estoque, textoPreco, textoEstoque, textoPrazo } from '../js/catalogo.js';
+import { criarEventos } from '../js/eventos.js';
+import { lerCampanha } from '../js/campanha.js';
+import { config } from '../js/config.js';
+
+const cenario = n => lerCatalogo(JSON.parse(readFileSync(new URL(`./cenarios/${n}.json`, import.meta.url))));
+const memoria = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+
+test('mensagens pedidas no plano', () => {
+  assert.equal(criarMensagem('preco'), 'Olá, Barão! Quais modelos de colchão magnético vocês têm e quanto custam?');
+  assert.equal(criarMensagem('preco', { tamanho: 'queen', firmeza: 'firme', atendimento: 'fotos' }), 'Olá! Procuro um colchão queen com toque firme. Podem me mandar fotos e valores?');
+  assert.equal(criarMensagem('tecnologia'), 'Olá! Vi a demonstração dos ímãs. Quais modelos têm essa tecnologia?');
+  assert.equal(criarMensagem('visita'), 'Olá! Quero experimentar um colchão. Podem confirmar o endereço e os horários para visita?');
+  assert.equal(criarMensagem('entrega'), 'Olá! Quero saber o prazo e o custo de entrega para a minha região.');
+});
+
+test('nove combinações de tamanho e firmeza', () => {
+  const vistas = new Set();
+  for (const tamanho of ['', 'casal', 'queen']) for (const firmeza of ['', 'macio', 'firme']) {
+    const m = criarMensagem('guia', { tamanho, firmeza });
+    for (const t of ['casal', 'queen']) assert.equal(m.includes(t), t === tamanho, m);
+    for (const f of ['macio', 'firme']) assert.equal(m.includes(`toque ${f}`), f === firmeza, m);
+    if (!tamanho || !firmeza) assert.match(m, /ajuda/);
+    assert.doesNotMatch(m, /undefined|null|\s{2}/);
+    vistas.add(m);
+  }
+  assert.equal(vistas.size, 9);
+});
+
+test('valor fora da lista não entra na mensagem', () => {
+  assert.equal(criarMensagem('preco', { tamanho: '<script>', outro: 'x' }), criarMensagem('preco'));
+});
+
+test('link codifica uma vez e devolve o mesmo texto', () => {
+  for (const i of intencoes) for (const nome of [null, 'Ímã & Cia 100% + “Ouro” #1?']) {
+    const m = criarMensagem(i, { tamanho: 'queen' }, nome && { nome });
+    const l = criarLink('5582996022514', m);
+    assert.equal(lerLink(l), m);
+    assert.doesNotMatch(l, /%25[0-9A-F]{2}%/);
+  }
+});
+
+test('destino central, rota futura e número inválido', () => {
+  assert.equal(destino(config.contato, 'preco'), '5582996022514');
+  assert.equal(destino({ whatsapp: '5582996022514', rotas: { visita: '5582999999999' } }, 'visita'), '5582999999999');
+  assert.equal(destino({ whatsapp: '(82) 99602' }, 'preco'), null);
+  assert.equal(config.modo, 'demonstracao');
+});
+
+test('seleção começa vazia, corrige, limpa e sobrevive ao retorno', () => {
+  const m = memoria(), s = criarSelecao(m);
+  assert.equal(s.escolheu(), false);
+  s.mudar('tamanho', 'queen'); s.mudar('firmeza', 'firme');
+  assert.deepEqual(criarSelecao(m).ler(), s.ler());
+  s.mudar('tamanho', 'casal');
+  assert.doesNotMatch(criarMensagem('preco', s.ler()), /queen/);
+  s.mudar('tamanho', 'invalido'); assert.equal(s.ler().tamanho, '');
+  s.limpar(); assert.equal(s.escolheu(), false);
+  assert.equal(criarSelecao({ getItem: () => '{quebrado', setItem() {} }).escolheu(), false);
+});
+
+test('catálogo público vazio, incompleto, esgotado e com falha', async () => {
+  assert.equal(lerCatalogo(JSON.parse(readFileSync(new URL('../dados/catalogo.json', import.meta.url)))).estado, 'vazio');
+  const [p] = cenario('incompleto').produtos;
+  assert.equal(textoPreco(p), 'Consultar valor');
+  assert.equal(textoEstoque(p), 'Consultar disponibilidade');
+  assert.equal(textoPrazo(p), 'Consultar entrega para minha região');
+  const e = cenario('esgotado').produtos;
+  assert.equal(estoque(e[0]), 'esgotado');
+  assert.deepEqual(recomendar(e, { tamanho: 'queen' }), []);
+  assert.equal((await carregarCatalogo('x', async () => { throw new Error(); })).estado, 'falha');
+  assert.equal((await carregarCatalogo('x', async () => ({ ok: false, status: 404 }))).estado, 'falha');
+  assert.equal(lerCatalogo({}).estado, 'falha');
+});
+
+test('recomendação filtra antes de ordenar', () => {
+  const { produtos } = cenario('completo');
+  assert.equal(produtos.length, 3);
+  assert.deepEqual(recomendar(produtos, { tamanho: 'casal' }).map(r => r.produto.id), ['teste-um']);
+  const imas = recomendar(produtos, { tamanho: 'queen', interesse: 'imas', firmeza: 'macio' });
+  assert.deepEqual(imas.map(r => r.produto.id), ['teste-dois', 'teste-um']); // o terceiro não informa ímãs
+  assert.ok(imas[0].razoes.includes('Toque macio'));
+  assert.ok(!imas[1].razoes.some(r => r.includes('macio')));
+});
+
+test('preço vencido e comparação só com dados equivalentes', () => {
+  const [a, b, c] = cenario('completo').produtos;
+  assert.equal(textoPreco(b), 'Consultar valor');
+  assert.match(textoPreco(a), /^A partir de R\$\s1\.000,00$/);
+  assert.equal(comparar([a]), null);
+  assert.deepEqual(comparar([a, b], 'queen').map(l => l.nome), ['Toque', 'Altura', 'Ímãs', 'Massageador', 'Garantia']);
+  assert.deepEqual(comparar([a, c], 'queen').map(l => l.nome), ['Toque']);
+});
+
+test('eventos aceitam só o previsto e nunca o texto', () => {
+  const saida = [], r = criarEventos({ saida, relogio: () => 1 });
+  r('request_price', { origem: 'guia', intencao: 'preco', modo: 'previa', texto: 'segredo', telefone: '82' });
+  r('inventado', {}); r('view_product', { produto: 'Nome Livre <b>' });
+  assert.deepEqual(saida, [{ nome: 'request_price', quando: 1, origem: 'guia', intencao: 'preco', modo: 'previa' }, { nome: 'view_product', quando: 1 }]);
+  assert.equal(criarEventos({ saida: { push() { throw new Error(); } } })('view_layers'), null);
+});
+
+test('campanha valida os parâmetros', () => {
+  assert.equal(lerCampanha('?interesse=visita').destaque.ancora, '#loja');
+  assert.equal(lerCampanha('?interesse=<img>').destaque, null);
+  assert.equal(lerCampanha('?interesse=constructor').destaque, null);
+  assert.equal(lerCampanha('?titulo=b').titulo, 'b');
+  assert.equal(lerCampanha('?titulo=z').titulo, null);
+});
+
+test('sensor: 100% na superfície e queda contínua', async () => {
+  const { relativo } = await import('../js/sensor.js');
+  assert.equal(relativo(0), 100);
+  for (let z = 1; z <= 30; z++) assert.ok(relativo(z) < relativo(z - 1) && relativo(z) > 0);
+});

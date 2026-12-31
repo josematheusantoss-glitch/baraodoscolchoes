@@ -1,0 +1,1 @@
+{ "produtos": [ { "id": "teste-esgotado", "nome": "Modelo Teste Esgotado", "publicado": true, "firmeza": "firme", "variantes": [ { "tamanho": "queen", "preco": 900, "estoque": "esgotado" } ] } ] }
